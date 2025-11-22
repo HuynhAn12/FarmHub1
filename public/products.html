@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <header>
+        <div id="top-header">
+            <div class="container-edit">
+                <div class="wrapper-top-header">
+                    <div class="left-top-header">
+                        <ul>
+                            <li>
+                                <a href="login-for-shop.html">Kênh bán hàng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="right-top-header">
+                        <ul>
+                            <li>
+                                <a href="">Mã giảm giá</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-page">
+            <div class="container-edit">
+                <div class="wrapper-header-page">
+                    <div class="logo-page">
+                        <a href="home.html">
+                            <img src="assets/img/Farm Hub Logo.png" alt="logo">
+                        </a>
+                    </div>
+
+                   <div class="search-page">
+                        <form class="search-form" method="get" action="">
+                            <!-- Dropdown -->
+                            <div class="dropdown-search">
+                            <span id="selected-option">Hàng hóa</span>
+                            <i class="fas fa-caret-down"></i>
+                            <div class="dropdown-menu">
+                                <a href="#" data-option="Hàng hóa">Hàng hóa</a>
+                                <a href="#" data-option="Cửa hàng">Cửa hàng</a>
+                            </div>
+                            </div>
+
+                            <!-- Input -->
+                            <input type="text" id="search-input" name="keyword" placeholder="Nhập tên sản phẩm bạn cần tìm">
+
+                            <!-- Nút tìm kiếm -->
+                            <div class="button-search">
+                            <button type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+
+                    <div class="right-header">
+                        <a href="progfile.html" class="item-right-header">
+                            <i class="far fa-user">
+                                
+                            </i>
+                            <span>Đăng nhập</span>
+                        </a>
+                        <a href="javascript:void(0)" class="item-right-header item-cart-header" id="cart-icon">
+                            <i class="fas fa-cart-plus">
+                                
+                            </i>
+                            <span>Giỏ hàng</span>
+                            <div class="number-Cart" style="display: none;">0</div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="main">
+
+            <section class="product-page container-edit" style="padding:28px 0;">
+                <div class="product-detail" style="display:flex;gap:24px;align-items:flex-start">
+                    <div class="gallery" style="flex:0 0 420px;background:#fff;padding:18px;border-radius:8px;border:1px solid #eee">
+                        <div id="main-image" style="border:8px solid #e6ffef;padding:8px;border-radius:6px;">
+                            <img id="product-image" src="" alt="" style="width:100%;height:auto;display:block;border-radius:6px;object-fit:cover">
+                        </div>
+                        <div style="display:flex;gap:8px;margin-top:12px">
+                            <div class="thumbs" id="thumbs" style="display:flex;gap:8px"></div>
+                        </div>
+                    </div>
+
+                    <div class="product-meta" style="flex:1;min-width:320px;background:#fff;padding:18px;border-radius:8px;border:1px solid #eee">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                            <div>
+                                <h1 id="product-name" style="margin:0 0 8px 0;font-size:22px;color:#111"></h1>
+                                <div style="color:#888;margin-bottom:8px" id="product-category">&nbsp;</div>
+                                <div style="color:#f59e0b">★★★★★ <span style="color:#999;font-size:13px;margin-left:8px">10 lượt mua · Báo cáo</span></div>
+                            </div>
+                            <div style="text-align:right">
+                                <div style="font-weight:700;color:#16a34a;font-size:20px" id="product-price">&nbsp;</div>
+                            </div>
+                        </div>
+
+                        <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+                            <div style="color:#444">Gửi từ <strong id="product-store">—</strong></div>
+                            <div style="color:#444">Vận chuyển nhanh <strong id="product-shipping">0</strong></div>
+                        </div>
+
+                        <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+                            <label style="display:flex;align-items:center;gap:8px">Số lượng:
+                                <div style="display:flex;align-items:center;border:1px solid #e6e6e6;border-radius:6px;overflow:hidden">
+                                    <button id="qty-dec" style="padding:6px 10px;background:#fff;border:none;cursor:pointer">-</button>
+                                    <input id="qty" value="1" type="text" style="width:48px;text-align:center;border:none" />
+                                    <button id="qty-inc" style="padding:6px 10px;background:#fff;border:none;cursor:pointer">+</button>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div style="margin-top:18px;display:flex;gap:12px">
+                            <button id="add-to-cart" style="background:#10b981;border:none;color:#fff;padding:10px 16px;border-radius:8px;cursor:pointer">Thêm vào giỏ</button>
+                            <button id="buy-now" style="background:#059669;border:none;color:#fff;padding:10px 16px;border-radius:8px;cursor:pointer">Mua ngay</button>
+                            <button id="favorite" style="background:#fff;border:1px solid #e5e7eb;padding:10px;border-radius:8px;cursor:pointer"><i class="far fa-heart"></i></button>
+                        </div>
+
+                        <div style="margin-top:20px;border-top:1px dashed #eee;padding-top:14px;color:#333">
+                            <h3 style="margin:0 0 8px 0">Chi tiết</h3>
+                            <div id="product-description" style="color:#666;line-height:1.6">Loading description...</div>
+                        </div>
+                    </div>
+
+                    <aside style="width:300px;min-width:240px">
+                        <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid #eee;margin-bottom:12px">
+                            <div style="display:flex;align-items:center;gap:12px">
+                                <div style="width:48px;height:48px;border-radius:24px;background:#f3f4f6"></div>
+                                <div>
+                                    <div style="font-weight:700">Bưu Điện Tỉnh</div>
+                                    <a href="#" style="font-size:13px;color:#16a34a">Xem cửa hàng</a>
+                                </div>
+                            </div>
+                            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">
+                                <div style="border-right:1px solid #eee;padding-right:8px"><div style="font-weight:700;color:#111">Uy tín</div><div style="color:#16a34a">★★★★★</div></div>
+                                <div style="border-right:1px solid #eee;padding-right:8px"><div style="font-weight:700;color:#111">Đúng mô tả</div><div>5 điểm</div></div>
+                                <div><div style="font-weight:700;color:#111">Giao hàng</div><div>5 điểm</div></div>
+                            </div>
+                        </div>
+
+                        <div style="background:#fff;padding:14px;border-radius:8px;border:1px solid #eee">
+                            <h4 style="margin:0 0 8px 0">Đang được quan tâm</h4>
+                            <div id="related-list">Loading…</div>
+                        </div>
+                    </aside>
+                </div>
+
+                <div style="margin-top:26px;background:#fff;padding:18px;border-radius:8px;border:1px solid #eee">
+                    <nav style="display:flex;gap:18px;border-bottom:1px solid #f1f5f9;padding-bottom:12px;margin-bottom:12px">
+                        <a href="#" class="tab active">Chi tiết</a>
+                        <a href="#" class="tab">Đánh giá(0)</a>
+                        <a href="#" class="tab">Tư vấn</a>
+                    </nav>
+                    <div id="tab-content">
+                        <div id="tab-detail">Chi tiết sản phẩm sẽ hiển thị ở đây.</div>
+                    </div>
+                </div>
+            </section>
+
+        <!-- Cart Sidebar -->
+
+
+
+    <!-- Cart Sidebar -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <div class="cart-title">Giỏ hàng</div>
+        <button class="close-cart" id="close-cart">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="cart-content">
+        <div class="cart-item">
+            <div class="item-image">
+                <i class="fas fa-box" style="font-size: 24px; color: #ccc;"></i>
+            </div>
+            <div class="item-details">
+                <div class="item-name">OCOP - Tỉnh Bột Nghệ Turmeric</div>
+                <div class="item-store">Bưu Điện Trung Tâm Hà Đông</div>
+                <div class="item-price">320.000đ</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Tổng cộng:</span>
+            <span>320.000đ</span>
+        </div>
+        <button class="checkout-btn">Thanh toán</button>
+        <div class="savings">Tiết kiệm 0đ</div>
+    </div>
+</div>
+    </main>
+
+    
+
+    <script src="script.js"></script>
+
+    <script>
+        (function(){
+            function q(name){
+                const params = new URLSearchParams(window.location.search);
+                return params.get(name);
+            }
+
+            function formatPrice(n){
+                if (n == null) return '';
+                const v = Number(n);
+                if (isNaN(v)) return n;
+                return v.toLocaleString('vi-VN') + 'đ';
+            }
+
+            let __currentProduct = null;
+
+            function getToken(){
+                return localStorage.getItem('token') || sessionStorage.getItem('token') || null;
+            }
+
+            function getCart(){
+                try{ return JSON.parse(localStorage.getItem('cart') || '[]') || []; }catch(e){ return []; }
+            }
+            function saveCart(c){ try{ localStorage.setItem('cart', JSON.stringify(c)); }catch(e){} }
+
+            function updateCartCount(){
+                try{
+                    const countEl = document.querySelector('.number-Cart');
+                    const cart = getCart();
+                    const total = cart.reduce((s,i)=>s + (i.qty||0), 0);
+                    if (countEl) {
+                        if (total > 0) { countEl.style.display = 'block'; countEl.textContent = total; }
+                        else { countEl.style.display = 'none'; }
+                    }
+                }catch(e){console.warn(e)}
+            }
+
+            function renderCartSidebar(){
+                try{
+                    const container = document.querySelector('.cart-content');
+                    if (!container) return;
+                    const cart = getCart();
+                    container.innerHTML = '';
+                    let totalPrice = 0;
+                    cart.forEach(item => {
+                        const itemEl = document.createElement('div');
+                        itemEl.className = 'cart-item';
+                        itemEl.style.display = 'flex'; itemEl.style.gap = '12px'; itemEl.style.padding = '12px 0';
+                        const imgWrap = document.createElement('div'); imgWrap.className = 'item-image'; imgWrap.style.width='64px'; imgWrap.style.height='64px'; imgWrap.style.flex='0 0 64px'; imgWrap.style.background='#fff';
+                        const img = document.createElement('img'); img.src = item.image || '/assets/img/Farm Hub Logo.png'; img.style.width='64px'; img.style.height='64px'; img.style.objectFit='cover'; imgWrap.appendChild(img);
+                        const details = document.createElement('div'); details.className='item-details'; details.style.flex='1';
+                        const name = document.createElement('div'); name.className='item-name'; name.textContent = item.name || ''; name.style.fontWeight='600';
+                        const store = document.createElement('div'); store.className='item-store'; store.textContent = item.store || 'Bưu Điện Tỉnh'; store.style.fontSize='13px'; store.style.color='#666';
+                        const price = document.createElement('div'); price.className='item-price'; price.textContent = (item.price!=null? Number(item.price).toLocaleString('vi-VN') + 'đ' : ''); price.style.color='#16a34a'; price.style.fontWeight='700';
+                        const qty = document.createElement('div'); qty.textContent = 'Số lượng: ' + (item.qty||1); qty.style.fontSize='13px'; qty.style.color='#444';
+                        details.appendChild(name); details.appendChild(store); details.appendChild(qty); details.appendChild(price);
+                        const removeWrap = document.createElement('div'); removeWrap.style.flex='0 0 40px'; const remBtn = document.createElement('button'); remBtn.textContent='×'; remBtn.style.border='none'; remBtn.style.background='transparent'; remBtn.style.cursor='pointer'; remBtn.style.fontSize='18px'; remBtn.addEventListener('click', ()=>{ const c = getCart().filter(ci=>ci.id !== item.id); saveCart(c); renderCartSidebar(); updateCartCount(); }); removeWrap.appendChild(remBtn);
+                        itemEl.appendChild(imgWrap); itemEl.appendChild(details); itemEl.appendChild(removeWrap);
+                        container.appendChild(itemEl);
+                        totalPrice += (Number(item.price)||0) * (Number(item.qty)||1);
+                    });
+                    // update footer total
+                    const totalEl = document.querySelector('.cart-footer .cart-total span:last-child');
+                    if (totalEl) totalEl.textContent = totalPrice.toLocaleString('vi-VN') + 'đ';
+                    updateCartCount();
+                }catch(e){ console.error('renderCartSidebar', e); }
+            }
+
+            async function loadProduct(){
+                const name = q('name') || q('title');
+                if (!name) {
+                    document.getElementById('product-name').textContent = 'Sản phẩm không xác định';
+                    document.getElementById('product-description').textContent = '';
+                    return;
+                }
+                try {
+                    const res = await fetch('/api/products/by-name?name=' + encodeURIComponent(name));
+                    if (!res.ok) {
+                        document.getElementById('product-name').textContent = 'Sản phẩm không tìm thấy';
+                        return;
+                    }
+                    const data = await res.json();
+                    const p = data.product;
+                    __currentProduct = p;
+                    document.getElementById('product-name').textContent = p.name || '';
+                    document.getElementById('product-price').textContent = formatPrice(p.price || 0);
+                    document.getElementById('product-category').textContent = p.category || '';
+                    document.getElementById('product-description').innerHTML = p.description || '';
+                    document.getElementById('product-store').textContent = p.store || 'Sơn La';
+                    document.getElementById('product-image').src = (p.image && p.image.length) ? p.image : '/assets/img/Farm Hub Logo.png';
+                    document.getElementById('product-shipping').textContent = p.stock || 0;
+                    // thumbs (if multiple images are stored as comma-separated)
+                    const thumbs = document.getElementById('thumbs');
+                    thumbs.innerHTML = '';
+                    if (p.image && p.image.includes(',')){
+                        const imgs = p.image.split(',').map(s=>s.trim()).filter(Boolean);
+                        imgs.forEach(src => {
+                            const d = document.createElement('div');
+                            d.style.width = '60px'; d.style.height='60px'; d.style.border='4px solid #e6ffef'; d.style.borderRadius='6px'; d.style.overflow='hidden';
+                            d.style.cursor='pointer';
+                            const img = document.createElement('img'); img.src = src; img.style.width='100%'; img.style.height='100%'; img.style.objectFit='cover';
+                            d.appendChild(img);
+                            d.addEventListener('click', ()=>{ document.getElementById('product-image').src = src; });
+                            thumbs.appendChild(d);
+                        });
+                    }
+                } catch (err) {
+                    console.error('loadProduct error', err);
+                }
+            }
+
+            async function loadRelated(){
+                try{
+                    const res = await fetch('/api/products');
+                    if (!res.ok) return;
+                    const data = await res.json();
+                    const list = data.products || [];
+                    const container = document.getElementById('related-list');
+                    container.innerHTML = '';
+                    list.forEach(p=>{
+                        const el = document.createElement('div');
+                        el.style.display='flex'; el.style.gap='10px'; el.style.marginBottom='10px'; el.style.alignItems='center';
+                        const img = document.createElement('img'); img.src = (p.image && p.image.length)? p.image : '/assets/img/Farm Hub Logo.png'; img.style.width='52px'; img.style.height='52px'; img.style.objectFit='cover'; img.style.borderRadius='6px';
+                        const info = document.createElement('div');
+                        const a = document.createElement('a'); a.href = '/products.html?name=' + encodeURIComponent(p.name); a.textContent = p.name; a.style.fontSize='13px'; a.style.color='#111'; a.style.display='block';
+                        const price = document.createElement('div'); price.textContent = formatPrice(p.price); price.style.color='#16a34a'; price.style.fontWeight='700'; price.style.fontSize='13px';
+                        info.appendChild(a); info.appendChild(price);
+                        el.appendChild(img); el.appendChild(info);
+                        container.appendChild(el);
+                    });
+                }catch(e){console.error('loadRelated',e);}
+            }
+
+            // qty handlers
+            function attachQty(){
+                const dec = document.getElementById('qty-dec');
+                const inc = document.getElementById('qty-inc');
+                const input = document.getElementById('qty');
+                dec && dec.addEventListener('click',()=>{ let v=parseInt(input.value||'1',10); if(isNaN(v)||v<=1) v=1; else v--; input.value=v; });
+                inc && inc.addEventListener('click',()=>{ let v=parseInt(input.value||'1',10); if(isNaN(v)||v<1) v=1; else v++; input.value=v; });
+            }
+
+            function addCurrentToCart(){
+                const token = getToken();
+                if (!token) { window.location.href = '/login.html'; return; }
+                if (!__currentProduct) return;
+                const qtyEl = document.getElementById('qty');
+                let qty = parseInt(qtyEl && qtyEl.value || '1', 10); if (isNaN(qty)||qty<1) qty = 1;
+                const cart = getCart();
+                const existing = cart.find(i=>i.id === __currentProduct.id || i.name === __currentProduct.name);
+                if (existing) {
+                    existing.qty = (existing.qty||0) + qty;
+                } else {
+                    cart.push({ id: __currentProduct.id, name: __currentProduct.name, price: __currentProduct.price, image: __currentProduct.image, qty: qty, store: __currentProduct.store });
+                }
+                saveCart(cart);
+                renderCartSidebar();
+                // open cart sidebar to show feedback
+                const cartIcon = document.querySelector('.item-cart-header');
+                if (cartIcon) cartIcon.click();
+            }
+
+            document.addEventListener('DOMContentLoaded', ()=>{
+                loadProduct(); loadRelated(); attachQty();
+                // wire add-to-cart
+                const addBtn = document.getElementById('add-to-cart');
+                if (addBtn) addBtn.addEventListener('click', function(e){ e.preventDefault(); addCurrentToCart(); });
+                // render existing cart
+                renderCartSidebar();
+            });
+        })();
+    </script>
+
+    
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="footer-info">
+        <img src="assets/img/Farm Hub Logo.png" alt="Logo" class="footer-logo">
+        <p><strong>TIÊU ĐỀ 1</strong></p>
+        <p>NỘI DUNG 1</p>
+        <p>NỘI DUNG 2</p>
+        <p>NỘI DUNG 3</p>
+        <p>Email: <a href="#">hoaian241105@gmail.com</a></p>
+        </div>
+
+        <div class="footer-links">
+        <div>
+            <ul>
+            <li><a href=""><b>SẢN PHẨM OCOP</b></a></li>
+            <li><a href=""><b>THỰC PHẨM BỔ DƯỠNG</b></a></li>
+            <li><a href=""><b>NHÀ CỬA ĐỜI SỐNG</b></a></li>
+            <li><a href=""><b>HỦ CÔNG MỸ NGHỆ</b></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+            <li><a href=""><b>THỰC PHẨM VÀ ĐẶC SẢN</b></a></li>
+            <li><a href=""><b>ĐỒ UỐNG</b></a></li>
+            <li><a href=""><b>SỨC KHỎE VÀ LÀM ĐẸP</b></a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <div class="footer-column">
+        <h4>HỖ TRỢ</h4>
+        <ul>
+            <li>Quyền và Nghĩa vụ các bên</li>
+            <li>Quy định đóng gói hàng hóa</li>
+            <li>Đăng ký thành viên</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>HƯỚNG DẪN</h4>
+        <ul>
+            <li>Hướng dẫn bán hàng</li>
+            <li>Hướng dẫn mua hàng</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>ĐỐI TÁC</h4>
+        <ul>
+            <li>Quy chế sàn TMĐT Nông sản Bưu Điện</li>
+            <li>Điều khoản chung</li>
+            <li>Đăng ký Ví điện tử Postpay</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>CHÍNH SÁCH</h4>
+        <ul>
+            <li>Chính sách đổi trả và hoàn tiền</li>
+            <li>Chính sách giải quyết khiếu nại</li>
+            <li>Chính sách bảo hành</li>
+            <li>Quy định hàng hóa cấm</li>
+            <li>Chính sách bảo mật</li>
+        </ul>
+        </div>
+
+        <div class="footer-apps">
+        <h4>Cài đặt ứng dụng tại</h4>
+        <div class="app-buttons">
+            <img src="appstore.png" alt="App Store">
+            <img src="googleplay.png" alt="Google Play">
+        </div>
+        <img src="qrcode.png" alt="QR Code" class="qrcode">
+        </div>
+    </div>
+</footer>
+
+
+ <script>
+    // Giỏ hàng sidebar logic
+    document.addEventListener('DOMContentLoaded', function() {
+    const cartIcon = document.querySelector('.item-cart-header');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCart = document.getElementById('close-cart');
+    const cartOverlay = document.getElementById('cart-overlay');
+    
+    // Tính chiều rộng thanh cuộn
+    function getScrollbarWidth() {
+        return window.innerWidth - document.documentElement.clientWidth;
+    }
+    
+    // Mở giỏ hàng
+    cartIcon.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const scrollbarWidth = getScrollbarWidth();
+        
+        // Thêm class cho body
+        document.body.classList.add('cart-open');
+        
+        // Thêm padding cho body để bù thanh cuộn
+        document.body.style.paddingRight = scrollbarWidth + 'px';
+        
+        // Hiển thị giỏ hàng
+        cartSidebar.classList.add('active');
+        cartOverlay.style.display = 'block';
+    });
+    
+    // Đóng giỏ hàng
+    function closeCartSidebar() {
+        cartSidebar.classList.remove('active');
+        cartOverlay.style.display = 'none';
+        
+        // Xóa class và padding
+        document.body.classList.remove('cart-open');
+        document.body.style.paddingRight = '';
+    }
+    
+    closeCart.addEventListener('click', closeCartSidebar);
+    cartOverlay.addEventListener('click', closeCartSidebar);
+    
+    // Đóng bằng phím ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeCartSidebar();
+        }
+    });
+});
+
+// Dropdown logic
+    // Dropdown logic (safe: checks elements before using them)
+    (function() {
+        const dropdown = document.querySelector('.dropdown-search');
+        if (!dropdown) return; // nothing to do
+
+        const selectedOption = document.getElementById('selected-option');
+        const searchInput = document.getElementById('search-input');
+
+        // toggle menu and prevent the click from bubbling to document which would close it
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        // keep function global because HTML uses onclick="changeOption(...)"
+        window.changeOption = function(option) {
+            if (selectedOption) selectedOption.textContent = option;
+            dropdown.classList.remove('active');
+
+            if (searchInput) {
+                searchInput.placeholder = option === 'Hàng hóa'
+                    ? 'Nhập tên sản phẩm bạn cần tìm'
+                    : 'Nhập cửa hàng bạn cần tìm';
+            }
+        };
+
+        // Hide dropdown if click outside
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    })();
+
+        // Attach handlers to dropdown menu links (unobtrusive)
+        (function() {
+            const dropdown = document.querySelector('.dropdown-search');
+            if (!dropdown) return;
+
+            const links = dropdown.querySelectorAll('.dropdown-menu a[data-option]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const opt = this.getAttribute('data-option');
+                    // call the global function to update UI
+                    if (typeof window.changeOption === 'function') {
+                        window.changeOption(opt);
+                    }
+                    // ensure dropdown is hidden
+                    dropdown.classList.remove('active');
+                });
+            });
+        })();
+
+                // Hiện nút khi cuộn xuống
+        window.addEventListener("scroll", function() {
+        const btn = document.getElementById("btnScrollTop");
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+        });
+
+        // Cuộn mượt lên đầu trang
+        function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+}
+
+
+</script>
+
+
+
+<!-- Nút quay về đầu trang -->
+<button id="btnScrollTop" onclick="scrollToTop()">
+  <i class="arrow-up"></i>
+</button>
+
+
+</body>
+</html>

@@ -1,0 +1,237 @@
+body {
+    background: #F4F4F4;
+    color: #2D2D2D;
+    font-size: 14px;
+    font-family: "Open Sans", sans-serif;
+    line-height: 19.6px;
+    font-weight: 400;
+    overflow-x: hidden;
+    margin: 0 auto !important;
+    box-sizing: border-box;
+}
+
+#main-content {
+    background-image: url(https://nongsan.buudien.vn/static/home/images/login/login-bg.jpg);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 400px; /* Điều chỉnh độ rộng container */
+    padding: 20px;
+    padding-right: 150px;
+}
+
+.register-box {
+     background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.register-box h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #2c7a2c;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input {
+    width: 93%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+/* form message (success / error) */
+.form-message { margin-bottom: 12px; font-size: 14px; min-height: 20px; }
+.form-message.success { color: #0a8a40; }
+.form-message.error { color: #d33; }
+
+/* Captcha styles */
+.captcha-group label { margin-bottom: 8px; display: block; }
+.captcha-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.captcha-refresh { background: #f3f3f3; border: 1px solid #ccc; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+.captcha-refresh:hover { background: #e9e9e9; }
+#captcha-canvas { border-radius: 6px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.06); width: 500px; height: 44px; }
+.captcha-status { min-height: 18px; font-size: 13px; margin-top: 6px; }
+.captcha-status.ok { color: #0a8a40; }
+.captcha-status.error { color: #d33; }
+
+
+.agreement {
+    font-size: 13px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.agreement a {
+    color: #f69e00;
+    text-decoration: none;
+}
+
+button {
+    background-color: #049645;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #037d39;
+}
+
+ul{
+    margin: 0;
+    list-style-type: none;
+    list-style: none;
+    padding: 0;
+}
+
+img {
+    border: none;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-page img {
+    height: 107px;
+    display: block;
+}
+
+#top-header{
+    height: 35px;
+    line-height: 35px;
+    background: #049645;
+    text-align: center;
+}
+.wrapper-top-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+#top-header ul{
+    display: flex;
+}
+#top-header ul li a{
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    margin-left: 110px;
+    margin-right: 130px;
+
+}
+#top-header ul li a:hover{
+    color: #F69E00;
+}
+
+#header-page {
+    height: 112px;
+    background-color: #FFFFFF;
+    min-height: 112px;
+}
+
+.wrapper-header-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 130px;
+}
+
+.footer {
+  background-color: #019547; /* xanh lá */
+  color: white;
+  padding: 30px 50px;
+  font-family: Arial, sans-serif;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+  
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.footer-info {
+  width: 40%;
+}
+
+.footer-logo {
+  width: 110px;
+  margin-bottom: -10px;
+}
+
+.footer-links {
+  display: flex;
+  font-size: medium;
+  gap: 130px;
+  padding: 50px 150px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+
+.footer-links a:hover {
+  color: #F69E00;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.footer-column {
+  width: 18%;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column li {
+  margin-bottom: 8px;
+}
+
+.footer-apps {
+  text-align: center;
+}
+
+.footer-apps img {
+  width: 120px;
+  margin: 5px 0;
+}
+
+.qrcode {
+  width: 120px;
+  margin-top: 10px;
+}

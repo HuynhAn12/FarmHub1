@@ -1,0 +1,240 @@
+body {
+    background: #F4F4F4;
+    color: #2D2D2D;
+    font-size: 14px;
+    font-family: "Open Sans", sans-serif;
+    line-height: 19.6px;
+    font-weight: 400;
+    overflow-x: hidden;
+    margin: 0 auto !important;
+}
+
+
+#main-content {
+    background-image: url(https://nongsan.buudien.vn/static/home/images/login/login-bg.jpg);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+    height: 800px;
+}
+
+ .register-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      width: 400px;
+      max-width: 95%;
+      text-align: center;
+    }
+
+    .register-box h2 {
+      margin-bottom: 20px;
+      color: #056839;
+    }
+
+    .register-box input, 
+    .register-box select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .register-box input:focus, 
+    .register-box select:focus {
+      border-color: #056839;
+      outline: none;
+    }
+
+    .register-box .checkbox {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .register-box .checkbox input {
+      margin-right: 8px;
+    }
+
+    .register-box .checkbox a {
+      color: #e67e22;
+      text-decoration: none;
+    }
+
+    .register-box button {
+      width: 100%;
+      padding: 12px;
+      background: #056839;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .register-box button:hover {
+      background: #04542d;
+    }
+
+    .register-box p {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .register-box p a {
+      color: #056839;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+ul{
+    margin: 0;
+    list-style-type: none;
+    list-style: none;
+    padding: 0;
+}
+
+img {
+    border: none;
+    max-width: 100%;
+    height: auto;
+}
+
+.logo-page img {
+    height: 107px;
+    display: block;
+}
+
+#top-header{
+    height: 35px;
+    line-height: 35px;
+    background: #049645;
+    text-align: center;
+}
+.wrapper-top-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+#top-header ul{
+    display: flex;
+}
+#top-header ul li a{
+    font-size: 15px;
+    color: #fff;
+    text-decoration: none;
+    margin-left: 110px;
+    margin-right: 130px;
+
+}
+#top-header ul li a:hover{
+    color: #F69E00;
+}
+
+#header-page {
+    height: 112px;
+    background-color: #FFFFFF;
+    min-height: 112px;
+}
+
+.wrapper-header-page {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 130px;
+}
+
+.footer {
+  background-color: #019547; /* xanh lá */
+  color: white;
+  padding: 30px 50px;
+  font-family: Arial, sans-serif;
+}
+
+.footer a {
+  color: white;
+  text-decoration: none;
+  
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.footer-info {
+  width: 40%;
+}
+
+.footer-logo {
+  width: 110px;
+  margin-bottom: -10px;
+}
+
+.footer-links {
+  display: flex;
+  font-size: medium;
+  gap: 130px;
+  padding: 50px 150px;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+  line-height: 1.8;
+}
+
+.footer-links a:hover {
+  color: #F69E00;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.footer-column {
+  width: 18%;
+}
+
+.footer-column h4 {
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column li {
+  margin-bottom: 8px;
+}
+
+.footer-apps {
+  text-align: center;
+}
+
+.footer-apps img {
+  width: 120px;
+  margin: 5px 0;
+}
+
+.qrcode {
+  width: 120px;
+  margin-top: 10px;
+}
