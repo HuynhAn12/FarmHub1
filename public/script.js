@@ -909,3 +909,36 @@ document.addEventListener('submit', function(e){
     }
   }catch(err){/*ignore*/}
 }, true);
+
+// --- Logo click handler: redirect to home only if logged in ---
+(function() {
+  function isLoggedIn() {
+    // check if token exists in localStorage or sessionStorage
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+    return !!token;
+  }
+
+  function setupLogoClickHandler() {
+    const logoLink = document.querySelector('.logo-page a');
+    if (!logoLink) return;
+
+    logoLink.addEventListener('click', function(e) {
+      // if not logged in, prevent default and either go back or stay on current page
+      if (!isLoggedIn()) {
+        e.preventDefault();
+        // try to go back; if no history, do nothing (stay on current page)
+        if (window.history.length > 1) {
+          window.history.back();
+        }
+        return;
+      }
+      // if logged in, allow default behavior (navigate to home.html)
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupLogoClickHandler);
+  } else {
+    setupLogoClickHandler();
+  }
+})();
