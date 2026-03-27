@@ -1,6 +1,11 @@
 // routes/userRoutes.js
 import express from 'express';
-import { registerUser, loginUser, sendPasswordReset, verifyReset, resetPassword, testSmtp, firebaseAuth, changePasswordAuthenticated, getProfile, updateProfile } from '../controllers/userController.js';
+import { registerUser } from '../controllers/auth/registerHandler.js';
+import { loginUser } from '../controllers/auth/loginHandler.js';
+import { firebaseAuth } from '../controllers/auth/firebaseHandler.js';
+import { sendPasswordReset, verifyReset, resetPassword } from '../controllers/password/passwordResetHandler.js';
+import { testSmtp } from '../controllers/utils/email.js';
+import { changePasswordAuthenticated, getProfile, updateProfile } from '../controllers/profile/profileHandler.js';
 
 const router = express.Router();
 

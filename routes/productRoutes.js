@@ -1,5 +1,6 @@
 import express from 'express';
-import { getProductByName, listProducts, getProductsByCategory, searchProducts } from '../controllers/productController.js';
+import { getProductByName, listProducts, getProductsByCategory } from '../controllers/product/listHandler.js';
+import { searchProducts } from '../controllers/product/searchHandler.js';
 
 const router = express.Router();
 
