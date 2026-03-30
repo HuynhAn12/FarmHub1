@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Farm Hub</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>
+    /* Minimal admin styles to complement existing site css */
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f4f6f8; }
+    .admin-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; background:#fff; border-bottom:1px solid #e6e9ee; }
+    .admin-container { display:flex; min-height: calc(100vh - 64px); }
+    .admin-sidebar { width:240px; background:#ffffff; border-right:1px solid #e6e9ee; padding:20px; }
+    .admin-main { flex:1; padding:24px; }
+    .brand { font-weight:700; font-size:18px; color:#1b5e20; }
+    .nav-list { margin-top:18px; padding:0; list-style:none; }
+    .nav-list li { margin:8px 0; }
+    .nav-list a { display:block; padding:10px 12px; color:#374151; text-decoration:none; border-radius:6px; }
+    .nav-list a.active, .nav-list a:hover { background:#f0fdf4; color:#065f46; }
+    .cards { display:grid; grid-template-columns: repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
+    .card { background:#fff; padding:16px; border-radius:8px; box-shadow:0 1px 2px rgba(16,24,40,0.04); }
+    .card h3 { margin:0 0 8px 0; font-size:14px; color:#374151; }
+    .card .value { font-size:20px; font-weight:700; color:#111827; }
+    .admin-actions { display:flex; gap:10px; align-items:center; }
+    .admin-logout { background:transparent; border:1px solid #e5e7eb; padding:8px 10px; border-radius:6px; cursor:pointer; }
+    @media (max-width:800px){ .admin-sidebar{display:none;} }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="brand">Farm Hub Admin</div>
+    <div class="admin-actions">
+      <div id="admin-welcome">—</div>
+      <button id="admin-logout" class="admin-logout">Đăng xuất</button>
+    </div>
+  </header>
+  <div class="admin-container">
+    <aside class="admin-sidebar">
+      <nav>
+        <ul class="nav-list">
+          <li><a href="#" class="active">Dashboard</a></li>
+          <li><a href="#">Người dùng</a></li>
+          <li><a href="#">Đơn hàng</a></li>
+          <li><a href="#">Sản phẩm</a></li>
+          <li><a href="#">Cài đặt</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <section class="cards">
+        <div class="card">
+          <h3>Tổng người dùng</h3>
+          <div class="value" id="stat-users">—</div>
+        </div>
+        <div class="card">
+          <h3>Đơn hàng hôm nay</h3>
+          <div class="value" id="stat-orders">—</div>
+        </div>
+        <div class="card">
+          <h3>Doanh thu hôm nay</h3>
+          <div class="value" id="stat-revenue">—</div>
+        </div>
+        <div class="card">
+          <h3>Sản phẩm</h3>
+          <div class="value" id="stat-products">—</div>
+        </div>
+      </section>
+
+      <section style="margin-top:20px">
+        <div class="card">
+          <h3>Người dùng mới nhất</h3>
+          <div id="recent-users">Tải dữ liệu...</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Simple admin page boot: verify token + role, fetch basic stats (placeholder)
+    function getToken() {
+      return localStorage.getItem('token') || sessionStorage.getItem('token') || null;
+    }
+    function clearAuth() {
+      try { localStorage.removeItem('token'); localStorage.removeItem('username'); sessionStorage.removeItem('token'); sessionStorage.removeItem('username'); } catch(e) {}
+    }
+    async function requireAdmin() {
+      const token = getToken();
+      if (!token) { window.location.href = '/login.html'; return; }
+      try {
+        const res = await fetch('/api/users/me', { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!res.ok) { clearAuth(); window.location.href = '/login.html'; return; }
+        const data = await res.json();
+        const user = data && data.user;
+        if (!user || (user.role !== 'admin' && user.role !== 'administrator')) {
+          // not admin
+          window.location.href = '/home.html';
+          return;
+        }
+        document.getElementById('admin-welcome').textContent = 'Xin chào, ' + (user.fullname || user.username || 'Admin');
+        // placeholder stats (could be fetched from admin APIs)
+        document.getElementById('stat-users').textContent = '—';
+        document.getElementById('stat-orders').textContent = '—';
+        document.getElementById('stat-revenue').textContent = '—';
+        document.getElementById('stat-products').textContent = '—';
+        document.getElementById('recent-users').textContent = 'Không có dữ liệu (tùy chỉnh API cần thiết)';
+      } catch (err) {
+        console.error('admin boot error', err);
+        clearAuth(); window.location.href = '/login.html';
+      }
+    }
+
+    document.getElementById('admin-logout').addEventListener('click', function () {
+      clearAuth(); window.location.href = '/login.html';
+    });
+
+    requireAdmin();
+  </script>
+</body>
+</html>

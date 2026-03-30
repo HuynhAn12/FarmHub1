@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+                <style>
+                    /* small overrides for the category layout */
+                    .filter-box { background:#fff;padding:16px;border-radius:8px;border:1px solid #eee }
+                    .filter-box h3{ margin:0 0 8px 0;color:#0f8a4b }
+                    .filter-list{ margin:8px 0;padding:0;list-style:none }
+                    .filter-list li{ padding:6px 0;border-bottom:1px solid #f1f1f1 }
+                    .city-list{ max-height:160px; overflow:hidden; transition:max-height .28s }
+                    .city-list.expanded{ max-height:520px }
+                    .btn { display:inline-block;padding:8px 10px;border-radius:6px;border:1px solid #0f8a4b;background:#0f8a4b;color:#fff;cursor:pointer }
+                    .btn.ghost{ background:transparent;color:#0f8a4b;border:1px solid #0f8a4b }
+                    .category-active{ color:#0f8a4b; font-weight:700 }
+                    @media (max-width:800px){ aside{ display:none } }
+                </style>
+
+</head>
+<body>
+    <header>
+        <div id="top-header">
+            <div class="container-edit">
+                <div class="wrapper-top-header">
+                    <div class="left-top-header">
+                        <ul>
+                            <li>
+                                <a href="login-for-shop.html">Kênh bán hàng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="right-top-header">
+                        <ul>
+                            <li>
+                                <a href="">Mã giảm giá</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-page">
+            <div class="container-edit">
+                <div class="wrapper-header-page">
+                    <div class="logo-page">
+                        <a href="home.html">
+                            <img src="assets/img/Farm Hub Logo.png" alt="logo">
+                        </a>
+                    </div>
+
+                   <div class="search-page">
+                        <form class="search-form" method="get" action="">
+                            <!-- Dropdown -->
+                            <div class="dropdown-search">
+                            <span id="selected-option">Hàng hóa</span>
+                            <i class="fas fa-caret-down"></i>
+                            <div class="dropdown-menu">
+                                <a href="#" data-option="Hàng hóa">Hàng hóa</a>
+                                <a href="#" data-option="Cửa hàng">Cửa hàng</a>
+                            </div>
+                            </div>
+
+                            <!-- Input -->
+                            <input type="text" id="search-input" name="keyword" placeholder="Nhập tên sản phẩm bạn cần tìm">
+
+                            <!-- Nút tìm kiếm -->
+                            <div class="button-search">
+                            <button type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+
+                    <div class="right-header">
+                        <a href="progfile.html" class="item-right-header">
+                            <i class="far fa-user">
+                                
+                            </i>
+                            <span>Đăng nhập</span>
+                        </a>
+                        <a href="javascript:void(0)" class="item-right-header item-cart-header" id="cart-icon">
+                            <i class="fas fa-cart-plus">
+                                
+                            </i>
+                            <span>Giỏ hàng</span>
+                            <div class="number-Cart" style="display: none;">0</div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container-edit" style="padding:18px 0;">
+            <section style="display:flex;gap:24px;align-items:flex-start;">
+                        <aside style="width:280px;">
+                            <div class="filter-box">
+                                <h3>Danh mục</h3>
+                                <ul id="left-categories" class="filter-list">
+                                    <!-- categories will be injected here -->
+                                </ul>
+                            </div>
+
+                            <div class="filter-box" style="margin-top:12px;">
+                                <h3>Nơi bán</h3>
+                                <div class="city-list" id="city-list">
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Hà Nội"> Hà Nội</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Cần Thơ"> Cần Thơ</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Lai Châu"> Lai Châu</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Lào Cai"> Lào Cai</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Nghệ An"> Nghệ An</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Hải Phòng"> Sơn La</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="Đà Nẵng"> Đà Nẵng</label>
+                                    <label style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" value="TP HCM"> TP HCM</label>
+                                </div>
+                                <div style="margin-top:8px;display:flex;gap:8px;align-items:center;">
+                                    <a id="toggle-cities" href="#" style="color:#0f8a4b;text-decoration:none">Xem thêm <i class="fas fa-chevron-down" style="font-size:12px"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="filter-box" style="margin-top:12px;">
+                                <h3>Chọn khoảng giá</h3>
+                                <div style="display:flex;gap:8px;margin-top:8px">
+                                    <input id="price-min" type="number" placeholder="Từ" style="flex:1;padding:10px 12px;border:1px solid #e6e6e6;border-radius:8px;width: 95px;">
+                                    <input id="price-max" type="number" placeholder="Đến" style="flex:1;padding:10px 12px;border:1px solid #e6e6e6;border-radius:8px;width: 95px;">
+                                </div>
+                                <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
+                                    <button id="apply-filter" class="btn" style="min-width:90px;">Áp dụng</button>
+                                    <button id="clear-filter" class="btn ghost" style="min-width:90px;padding:8px 12px;border-radius:8px">Đặt lại</button>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <div style="flex:1;">
+                            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                                <div>
+                                    <h2 id="page-heading" style="margin:0">Sản phẩm</h2>
+                                    <div id="page-sub" style="color:#666;font-size:13px;margin-top:6px">Tất cả sản phẩm</div>
+                                </div>
+                                <div id="result-count" style="color:#0f8a4b;font-weight:600"></div>
+                            </div>
+	                        <div id="products-grid" class="products-grid"></div>
+                            <div id="no-results" style="display:none;padding:24px;color:#666">Không có sản phẩm nào khớp bộ lọc.</div>
+                        </div>
+            </section>
+    
+
+    <!-- Cart Sidebar -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+        <div class="cart-title">Giỏ hàng</div>
+        <button class="close-cart" id="close-cart">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div class="cart-content">
+        <div class="cart-item">
+            <div class="item-image">
+                <i class="fas fa-box" style="font-size: 24px; color: #ccc;"></i>
+            </div>
+            <div class="item-details">
+                <div class="item-name"></div>
+                <div class="item-store"></div>
+                <div class="item-price"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Tổng cộng:</span>
+            <span>0đ</span>
+        </div>
+        <button class="checkout-btn">Thanh toán</button>
+        <div class="savings">Tiết kiệm 0đ</div>
+    </div>
+</div>
+    </main>
+
+    
+
+    <script src="script.js"></script>
+
+    
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="footer-info">
+        <img src="assets/img/Farm Hub Logo.png" alt="Logo" class="footer-logo">
+        <p><strong>TIÊU ĐỀ 1</strong></p>
+        <p>NỘI DUNG 1</p>
+        <p>NỘI DUNG 2</p>
+        <p>NỘI DUNG 3</p>
+        <p>Email: <a href="#">hoaian241105@gmail.com</a></p>
+        </div>
+
+        <div class="footer-links">
+        <div>
+            <ul>
+            <li><a href=""><b>SẢN PHẨM OCOP</b></a></li>
+            <li><a href=""><b>THỰC PHẨM BỔ DƯỠNG</b></a></li>
+            <li><a href=""><b>NHÀ CỬA ĐỜI SỐNG</b></a></li>
+            <li><a href=""><b>HỦ CÔNG MỸ NGHỆ</b></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+            <li><a href=""><b>THỰC PHẨM VÀ ĐẶC SẢN</b></a></li>
+            <li><a href=""><b>ĐỒ UỐNG</b></a></li>
+            <li><a href=""><b>SỨC KHỎE VÀ LÀM ĐẸP</b></a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <div class="footer-column">
+        <h4>HỖ TRỢ</h4>
+        <ul>
+            <li>Quyền và Nghĩa vụ các bên</li>
+            <li>Quy định đóng gói hàng hóa</li>
+            <li>Đăng ký thành viên</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>HƯỚNG DẪN</h4>
+        <ul>
+            <li>Hướng dẫn bán hàng</li>
+            <li>Hướng dẫn mua hàng</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>ĐỐI TÁC</h4>
+        <ul>
+            <li>Quy chế sàn TMĐT Nông sản Bưu Điện</li>
+            <li>Điều khoản chung</li>
+            <li>Đăng ký Ví điện tử Postpay</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>CHÍNH SÁCH</h4>
+        <ul>
+            <li>Chính sách đổi trả và hoàn tiền</li>
+            <li>Chính sách giải quyết khiếu nại</li>
+            <li>Chính sách bảo hành</li>
+            <li>Quy định hàng hóa cấm</li>
+            <li>Chính sách bảo mật</li>
+        </ul>
+        </div>
+
+        <div class="footer-apps">
+        <h4>Cài đặt ứng dụng tại</h4>
+        <div class="app-buttons">
+            <img src="appstore.png" alt="App Store">
+            <img src="googleplay.png" alt="Google Play">
+        </div>
+        <img src="qrcode.png" alt="QR Code" class="qrcode">
+        </div>
+    </div>
+</footer>
+
+
+ <script>
+    // Giỏ hàng sidebar logic
+    document.addEventListener('DOMContentLoaded', function() {
+    const cartIcon = document.querySelector('.item-cart-header');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCart = document.getElementById('close-cart');
+    const cartOverlay = document.getElementById('cart-overlay');
+    
+    // Tính chiều rộng thanh cuộn
+    function getScrollbarWidth() {
+        return window.innerWidth - document.documentElement.clientWidth;
+    }
+    
+    // Mở giỏ hàng
+    cartIcon.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const scrollbarWidth = getScrollbarWidth();
+        
+        // Thêm class cho body
+        document.body.classList.add('cart-open');
+        
+        // Thêm padding cho body để bù thanh cuộn
+        document.body.style.paddingRight = scrollbarWidth + 'px';
+        
+        // Hiển thị giỏ hàng
+        cartSidebar.classList.add('active');
+        cartOverlay.style.display = 'block';
+    });
+    
+    // Đóng giỏ hàng
+    function closeCartSidebar() {
+        cartSidebar.classList.remove('active');
+        cartOverlay.style.display = 'none';
+        
+        // Xóa class và padding
+        document.body.classList.remove('cart-open');
+        document.body.style.paddingRight = '';
+    }
+    
+    closeCart.addEventListener('click', closeCartSidebar);
+    cartOverlay.addEventListener('click', closeCartSidebar);
+    
+    // Đóng bằng phím ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeCartSidebar();
+        }
+    });
+});
+
+// Dropdown logic
+    // Dropdown logic (safe: checks elements before using them)
+    (function() {
+        const dropdown = document.querySelector('.dropdown-search');
+        if (!dropdown) return; // nothing to do
+
+        const selectedOption = document.getElementById('selected-option');
+        const searchInput = document.getElementById('search-input');
+
+        // toggle menu and prevent the click from bubbling to document which would close it
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        // keep function global because HTML uses onclick="changeOption(...)"
+        window.changeOption = function(option) {
+            if (selectedOption) selectedOption.textContent = option;
+            dropdown.classList.remove('active');
+
+            if (searchInput) {
+                searchInput.placeholder = option === 'Hàng hóa'
+                    ? 'Nhập tên sản phẩm bạn cần tìm'
+                    : 'Nhập cửa hàng bạn cần tìm';
+            }
+        };
+
+        // Hide dropdown if click outside
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    })();
+
+        // Attach handlers to dropdown menu links (unobtrusive)
+        (function() {
+            const dropdown = document.querySelector('.dropdown-search');
+            if (!dropdown) return;
+
+            const links = dropdown.querySelectorAll('.dropdown-menu a[data-option]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const opt = this.getAttribute('data-option');
+                    // call the global function to update UI
+                    if (typeof window.changeOption === 'function') {
+                        window.changeOption(opt);
+                    }
+                    // ensure dropdown is hidden
+                    dropdown.classList.remove('active');
+                });
+            });
+        })();
+
+                // Hiện nút khi cuộn xuống
+        window.addEventListener("scroll", function() {
+        const btn = document.getElementById("btnScrollTop");
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+        });
+
+        // Cuộn mượt lên đầu trang
+        function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+}
+
+
+</script>
+
+
+
+<!-- Nút quay về đầu trang -->
+<button id="btnScrollTop" onclick="scrollToTop()">
+  <i class="arrow-up"></i>
+</button>
+
+<script>
+    // Make product cards clickable: navigate to products.html?name=<title>
+    (function(){
+        function cardClickHandler(e){
+            // ignore clicks on interactive elements inside the card
+            const forbid = e.target.closest && e.target.closest('a, button, input, select, textarea');
+            if (forbid) return;
+            const card = this;
+            const titleEl = card.querySelector('.product-title');
+            if (!titleEl) return;
+            const title = titleEl.textContent.trim();
+            if (!title) return;
+            const url = '/products.html?name=' + encodeURIComponent(title);
+            window.location.href = url;
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', cardClickHandler.bind(card));
+            });
+        });
+    })();
+</script>
+
+<script>
+    (function(){
+        function qs(key){ const params = new URLSearchParams(location.search); return params.get(key) || ''; }
+            const categoryParam = decodeURIComponent(qs('category') || '').trim();
+            const searchParam = decodeURIComponent(qs('search') || '').trim();
+            const pageHeading = document.getElementById('page-heading');
+            const pageSub = document.getElementById('page-sub');
+            if (searchParam) { pageHeading.textContent = 'Kết quả tìm kiếm'; pageSub.textContent = '"' + searchParam + '"';
+                const si = document.getElementById('search-input'); if (si) si.value = searchParam;
+            }
+            else if (categoryParam) { pageHeading.textContent = categoryParam; pageSub.textContent = 'Danh mục: ' + categoryParam; }
+
+            let fetchedProducts = [];
+
+            async function fetchProducts(minPrice, maxPrice){
+                try{
+                                        // treat OCOP category as "all products"
+                                        const normalized = (categoryParam || '').trim().toLowerCase();
+                                        const isOcop = normalized.includes('ocop') || normalized === 'sản phẩm ocop';
+                                        let url = '';
+                                        // if a search is present, use the search endpoint
+                                        if (searchParam) {
+                                            let sUrl = '/api/products/search?q=' + encodeURIComponent(searchParam);
+                                            if (minPrice != null && minPrice !== '') sUrl += '&minPrice=' + encodeURIComponent(minPrice);
+                                            if (maxPrice != null && maxPrice !== '') sUrl += '&maxPrice=' + encodeURIComponent(maxPrice);
+                                            url = sUrl;
+                                        } else {
+                                            let defaultUrl = (categoryParam && !isOcop) ? '/api/products/by-category?category=' + encodeURIComponent(categoryParam) : '/api/products';
+                                            url = defaultUrl;
+                                            // append price filters below
+                                        }
+                                        // append price filters if provided (for non-search URL we appended defaultUrl above)
+                                        if (!searchParam) {
+                                            const qp = [];
+                                            if (minPrice != null && minPrice !== '') qp.push('minPrice=' + encodeURIComponent(minPrice));
+                                            if (maxPrice != null && maxPrice !== '') qp.push('maxPrice=' + encodeURIComponent(maxPrice));
+                                            if (qp.length) url += (url.includes('?') ? '&' : '?') + qp.join('&');
+                                        }
+                                        const res = await fetch(url);
+                    const data = await res.json().catch(()=>({}));
+                    fetchedProducts = data.products || (data.product ? [data.product] : []);
+                    populateCategoryList(fetchedProducts);
+                    renderProducts(fetchedProducts);
+                }catch(err){ console.error('fetchProducts', err); }
+            }
+
+            function formatPrice(v){ if (v==null) return ''; try{ return Number(v).toLocaleString('vi-VN') + 'đ'; }catch(e){ return v; } }
+
+            function renderProducts(list){
+                const grid = document.getElementById('products-grid');
+                const noRes = document.getElementById('no-results');
+                grid.innerHTML = '';
+                if (!list || list.length === 0) { noRes.style.display='block'; document.getElementById('result-count').textContent='0 sản phẩm'; return; }
+                noRes.style.display='none';
+                document.getElementById('result-count').textContent = list.length + ' sản phẩm';
+                list.forEach(p => {
+                    const a = document.createElement('a'); a.className='product-card'; a.href = '/products.html?name=' + encodeURIComponent(p.name || '');
+                    a.style.display='block'; a.style.textDecoration='none'; a.style.color='inherit';
+                    const imgWrap = document.createElement('div'); imgWrap.className='product-image';
+                    const img = document.createElement('img'); img.src = p.image || 'assets/img/Farm Hub Logo.png'; img.alt = p.name || '';
+                    imgWrap.appendChild(img);
+                    const info = document.createElement('div'); info.className='product-info';
+                    const h3 = document.createElement('h3'); h3.className='product-title'; h3.textContent = p.name || '';
+                    const pr = document.createElement('div'); pr.className='product-price'; pr.textContent = formatPrice(p.price);
+                    info.appendChild(h3); info.appendChild(pr);
+                    a.appendChild(imgWrap); a.appendChild(info);
+                    grid.appendChild(a);
+                });
+            }
+
+            // build left category list from fetched products (unique categories)
+            async function populateCategoryList(list){
+                const ul = document.getElementById('left-categories'); ul.innerHTML='';
+                // categories from products
+                const cats = Array.from(new Set((list||[]).map(p=>p.category || '').filter(Boolean)));
+                // try to read categories from home.html to show the full menu
+                let homeCats = [];
+                try{
+                    const homeRes = await fetch('/home.html');
+                    if (homeRes.ok){
+                        const html = await homeRes.text();
+                        const dp = new DOMParser();
+                        const doc = dp.parseFromString(html, 'text/html');
+                        const els = Array.from(doc.querySelectorAll('.cat-title'));
+                        homeCats = Array.from(new Set(els.map(e=> (e.textContent||'').trim()).filter(Boolean)));
+                    }
+                }catch(e){ /* ignore fetch errors */ }
+
+                // combine: prefer homeCats order, then any missing cats from products
+                const combined = Array.from(new Set([...(homeCats.length?homeCats:[]), ...cats]));
+
+                // always add an 'Tất cả sản phẩm' option at top
+                const allLi = document.createElement('li'); const allA = document.createElement('a'); allA.href='#'; allA.textContent='Tất cả sản phẩm'; allA.style.cursor='pointer'; allA.addEventListener('click', (e)=>{ e.preventDefault(); document.getElementById('page-heading').textContent='Tất cả sản phẩm'; document.getElementById('page-sub').textContent='Tất cả sản phẩm'; fetchAllProducts(); }); allLi.appendChild(allA); ul.appendChild(allLi);
+
+                combined.forEach(c => {
+                    const li = document.createElement('li'); const a = document.createElement('a'); a.href='#'; a.textContent = c; a.style.cursor='pointer';
+                    if (c === categoryParam) a.className = 'category-active';
+                    a.addEventListener('click', function(e){ e.preventDefault();
+                        // if user clicks the OCOP tile, treat as 'all products'
+                        const norm = (c||'').toLowerCase();
+                        if (norm.includes('ocop') || norm === 'sản phẩm ocop') {
+                            fetchAllProducts();
+                            return;
+                        }
+                        window.location.href = '/categorys.html?category=' + encodeURIComponent(c);
+                    });
+                    li.appendChild(a); ul.appendChild(li);
+                });
+            }
+
+            function fetchAllProducts(){ window.location.href = '/categorys.html'; }
+
+            // filter logic: call backend with price query params
+            document.getElementById('apply-filter').addEventListener('click', function(){
+                const min = (document.getElementById('price-min').value || '').trim();
+                const max = (document.getElementById('price-max').value || '').trim();
+                // note: city filtering is client-side limited unless backend supports it
+                fetchProducts(min, max);
+            });
+
+            document.getElementById('clear-filter').addEventListener('click', function(){
+                document.getElementById('price-min').value=''; document.getElementById('price-max').value=''; document.querySelectorAll('#city-list input[type="checkbox"]').forEach(i=>i.checked=false);
+                // refetch without price filters
+                fetchProducts();
+            });
+
+            // toggle city expansion
+            document.getElementById('toggle-cities').addEventListener('click', function(e){ e.preventDefault(); const el = document.getElementById('city-list'); el.classList.toggle('expanded'); this.innerHTML = el.classList.contains('expanded') ? 'Thu gọn <i class="fas fa-chevron-up" style="font-size:12px"></i>' : 'Xem thêm <i class="fas fa-chevron-down" style="font-size:12px"></i>'; });
+
+            // initial fetch
+            fetchProducts();
+        })();
+    </script>
+</body>
+</html>

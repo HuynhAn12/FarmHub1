@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <header>
+        <div id="top-header">
+            <div class="container-edit">
+                <div class="wrapper-top-header">
+                    <div class="left-top-header">
+                        <ul>
+                            <li>
+                                <a href="login-for-shop.html">Kênh bán hàng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="right-top-header">
+                        <ul>
+                            <li>
+                                <a href="">Mã giảm giá</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-page">
+            <div class="container-edit">
+                <div class="wrapper-header-page">
+                    <div class="logo-page">
+                        <a href="home.html">
+                            <img src="assets/img/Farm Hub Logo.png" alt="logo">
+                        </a>
+                    </div>
+
+                   <div class="search-page">
+                        <form class="search-form" method="get" action="">
+                            <!-- Dropdown -->
+                            <div class="dropdown-search">
+                            <span id="selected-option">Hàng hóa</span>
+                            <i class="fas fa-caret-down"></i>
+                            <div class="dropdown-menu">
+                                <a href="#" data-option="Hàng hóa">Hàng hóa</a>
+                                <a href="#" data-option="Cửa hàng">Cửa hàng</a>
+                            </div>
+                            </div>
+
+                            <!-- Input -->
+                            <input type="text" id="search-input" name="keyword" placeholder="Nhập tên sản phẩm bạn cần tìm">
+
+                            <!-- Nút tìm kiếm -->
+                            <div class="button-search">
+                            <button type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+
+                    <div class="right-header">
+                        <a href="login.html" class="item-right-header">
+                            <i class="far fa-user">
+                                
+                            </i>
+                            <span>Đăng nhập</span>
+                        </a>
+                        <a href="javascript:void(0)" class="item-right-header item-cart-header" id="cart-icon">
+                            <i class="fas fa-cart-plus">
+                                
+                            </i>
+                            <span>Giỏ hàng</span>
+                            <div class="number-Cart" style="display: none;">0</div>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="main">
+        <div class="container-edit profile-page">
+            <div class="profile-grid">
+                <!-- Left sidebar (kept minimal; header already contains login/profile) -->
+                <aside class="profile-sidebar">
+                    <div class="profile-card">
+                        <div class="avatar-wrap">
+                            <div class="avatar-circle">
+                                <img id="profile-avatar" src="assets/img/user-placeholder.png" alt="avatar" onerror="this.style.display='none'">
+                            </div>
+                            <div class="profile-name" id="profile-name">Người dùng</div>
+                        </div>
+                        <nav class="profile-nav">
+                            <ul>
+                                <li class="active"><a href="#account-tab" data-tab>Thông tin</a></li>
+                                <li><a href="#orders-tab" data-tab>Đơn hàng</a></li>
+                                <li><a href="#security-tab" data-tab>Bảo mật</a></li>
+                                <li><a href="#addresses-tab" data-tab>Địa chỉ</a></li>
+                                <li class="logout-link"><a href="#" id="sidebar-logout">Đăng xuất</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </aside>
+
+                <!-- Right content -->
+                <section class="profile-content">
+                    <div class="profile-top">
+                        <div class="profile-banner">
+                            <div class="profile-main">
+                                <div class="avatar-large"><img id="avatar-large" src="assets/img/user-placeholder.png" alt="avatar" onerror="this.style.display='none'"></div>
+                                <div class="profile-meta">
+                                    <h1 id="display-username">Người dùng</h1>
+                                    <p id="display-email">—</p>
+                                    <div class="profile-actions">
+                                        <button id="btn-edit-profile" class="btn">Chỉnh sửa hồ sơ</button>
+                                        <button id="btn-view-orders" class="btn btn-outline">Xem đơn hàng</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-card"><div class="num" id="stat-orders">0</div><div class="label">Đơn hàng</div></div>
+                            <div class="stat-card"><div class="num" id="stat-wishlist">0</div><div class="label">Yêu thích</div></div>
+                            <div class="stat-card"><div class="num" id="stat-points">0</div><div class="label">Điểm</div></div>
+                        </div>
+                    </div>
+
+                    <div class="profile-body">
+                        <!-- Tabs -->
+                        <div class="tabs">
+                            <button class="tab-btn active" data-target="#account-tab">Tài khoản</button>
+                            <button class="tab-btn" data-target="#orders-tab">Đơn hàng</button>
+                            <button class="tab-btn" data-target="#security-tab">Bảo mật</button>
+                            <button class="tab-btn" data-target="#addresses-tab">Địa chỉ</button>
+                        </div>
+
+                        <div class="tab-panels">
+                            <div id="account-tab" class="tab-panel active">
+                                <h3>Thông tin cá nhân</h3>
+                                <div class="info-grid">
+                                    <div class="row"><div class="label">Tên tài khoản</div><div class="value" id="info-username">-</div></div>
+                                    <div class="row"><div class="label">Họ và tên</div><div class="value" id="info-fullname">-</div></div>
+                                    <div class="row"><div class="label">Email</div><div class="value" id="info-email">-</div></div>
+                                    <div class="row"><div class="label">Số điện thoại</div><div class="value" id="info-phone">-</div></div>
+                                    <div class="row"><div class="label">Ngày sinh</div><div class="value" id="info-dob">-</div></div>
+                                    <div class="row"><div class="label">Giới tính</div><div class="value" id="info-gender">-</div></div>
+                                </div>
+                            </div>
+
+                            <div id="orders-tab" class="tab-panel">
+                                <h3>Đơn hàng gần đây</h3>
+                                <div id="orders-list">
+                                    <p>Chưa có đơn hàng.</p>
+                                </div>
+                            </div>
+
+                            <div id="security-tab" class="tab-panel">
+                                <h3>Bảo mật tài khoản</h3>
+                                <p>Đổi mật khẩu hoặc cấu hình xác thực 2 yếu tố.</p>
+                                <div class="sec-actions"><a href="/forgot-password.html" class="btn">Đổi mật khẩu</a></div>
+                            </div>
+
+                            <div id="addresses-tab" class="tab-panel">
+                                <h3>Địa chỉ giao hàng</h3>
+                                <div id="addresses-list"><p>Chưa có địa chỉ.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    // Populate profile fields from storage (token/username saved by login)
+    (function populateProfile(){
+        function getStored(key){ return localStorage.getItem(key) || sessionStorage.getItem(key) || null; }
+        const username = getStored('username');
+        const email = getStored('email');
+        const fullname = getStored('fullname') || '';
+        const phone = getStored('phone') || '';
+
+        if (username) document.getElementById('info-username').textContent = username;
+        if (fullname) document.getElementById('info-fullname').textContent = fullname;
+        if (email) document.getElementById('info-email').textContent = email;
+        if (phone) document.getElementById('info-phone').textContent = phone;
+        if (username) document.getElementById('profile-name').textContent = username;
+
+        // Sidebar logout handling
+        const logoutBtn = document.getElementById('sidebar-logout');
+        if (logoutBtn) logoutBtn.addEventListener('click', function(e){
+            e.preventDefault();
+            try { localStorage.removeItem('token'); localStorage.removeItem('username'); sessionStorage.removeItem('token'); sessionStorage.removeItem('username'); } catch (er){}
+            window.location.href = '/';
+        });
+    })();
+    </script>
+
+    <script>
+    // Enhance profile page interactivity: tabs, edit profile modal (simple), populate fields
+    (function profilePageEnhance(){
+        function getStored(key){ return localStorage.getItem(key) || sessionStorage.getItem(key) || null; }
+        function setStored(key, val, remember){ try { if (remember) localStorage.setItem(key, val); else sessionStorage.setItem(key, val);}catch(e){}
+        }
+
+        const username = getStored('username');
+        const email = getStored('email');
+        const fullname = getStored('fullname');
+        const phone = getStored('phone');
+        const dob = getStored('dob');
+        const gender = getStored('gender');
+
+        // Fill display areas
+        const map = {
+            'info-username': username || '-',
+            'info-fullname': fullname || '-',
+            'info-email': email || '-',
+            'info-phone': phone || '-',
+            'info-dob': dob || '-',
+            'info-gender': gender || '-',
+            'display-username': username || 'Người dùng',
+            'display-email': email || '—',
+            'profile-name': username || 'Người dùng',
+            'avatar-large': document.getElementById('avatar-large') && (document.getElementById('avatar-large').src)
+        };
+        Object.keys(map).forEach(id=>{ const el = document.getElementById(id); if (el) el.textContent = map[id]; });
+
+        // sample stats & orders (would normally come from API)
+        const sampleOrders = JSON.parse(getStored('sampleOrders') || '[]');
+        document.getElementById('stat-orders').textContent = sampleOrders.length || 0;
+
+        const ordersList = document.getElementById('orders-list');
+        function renderOrders(){
+            if (!ordersList) return;
+            if (!sampleOrders || sampleOrders.length===0) { ordersList.innerHTML = '<p>Chưa có đơn hàng.</p>'; return; }
+            ordersList.innerHTML = '';
+            sampleOrders.slice(0,5).forEach(o=>{
+                const card = document.createElement('div'); card.className='order-card';
+                card.innerHTML = `<div class="order-row"><div class="ord-id">#${o.id}</div><div class="ord-info">${o.items} • ${o.total}đ</div><div class="ord-status">${o.status}</div></div>`;
+                ordersList.appendChild(card);
+            });
+        }
+        renderOrders();
+
+        // Tabs logic
+        document.querySelectorAll('.tab-btn').forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.getAttribute('data-target');
+                const panel = document.querySelector(target);
+                if (panel) panel.classList.add('active');
+            });
+        });
+
+        // sidebar links target tabs
+        document.querySelectorAll('[data-tab]').forEach(a=>{
+            a.addEventListener('click', function(e){ e.preventDefault(); const href = this.getAttribute('href')||this.getAttribute('data-target')||'#account-tab'; const panel = document.querySelector(href); if(panel){ document.querySelector('.tab-btn.active').classList.remove('active'); document.querySelector('.tab-panel.active').classList.remove('active'); document.querySelector(`.tab-btn[data-target="${href}"]`).classList.add('active'); panel.classList.add('active'); } });
+        });
+
+                // Edit profile: open modal
+                // inject modal HTML into page
+                (function insertProfileModal(){
+                        const existing = document.getElementById('profile-modal');
+                        if (existing) return;
+                        const html = `
+                        <div id="profile-modal" class="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);align-items:center;justify-content:center;z-index:2000;">
+                            <div class="modal-dialog" style="background:#fff;border-radius:10px;max-width:720px;width:94%;padding:18px;">
+                                <h3>Chỉnh sửa hồ sơ</h3>
+                                <form id="profile-form">
+                                    <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+                                        <div style="flex:0 0 96px;"><img id="avatar-preview" src="assets/img/user-placeholder.png" style="width:96px;height:96px;border-radius:8px;object-fit:cover;"/></div>
+                                        <div style="flex:1;">
+                                            <label>Ảnh đại diện<br/><input type="file" id="avatar-file" accept="image/*"></label>
+                                        </div>
+                                    </div>
+                                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                        <label>Họ và tên<br/><input id="f-fullname" type="text" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"></label>
+                                        <label>Email<br/><input id="f-email" type="email" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"></label>
+                                        <label>Số điện thoại<br/><input id="f-phone" type="text" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"></label>
+                                        <label>Ngày sinh<br/><input id="f-dob" type="date" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px"></label>
+                                        <label>Giới tính<br/>
+                                            <select id="f-gender" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px">
+                                                <option value="">Chọn</option>
+                                                <option value="male">Nam</option>
+                                                <option value="female">Nữ</option>
+                                                <option value="other">Khác</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+                                        <button type="button" id="profile-cancel" class="btn btn-outline">Hủy</button>
+                                        <button type="submit" class="btn">Lưu</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>`;
+                        document.body.insertAdjacentHTML('beforeend', html);
+                })();
+
+                const btnEdit = document.getElementById('btn-edit-profile');
+                if (btnEdit) btnEdit.addEventListener('click', async ()=>{
+                        const modal = document.getElementById('profile-modal');
+                        if (!modal) return;
+                        // load current profile from API if token exist
+                        const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+                        if (token) {
+                            try {
+                                const r = await fetch('/api/users/me', { headers: { 'Authorization': 'Bearer ' + token }});
+                                if (r.ok) {
+                                    const j = await r.json();
+                                    const u = j.user || {};
+                                    document.getElementById('f-fullname').value = u.fullname || '';
+                                    document.getElementById('f-email').value = u.email || '';
+                                    document.getElementById('f-phone').value = u.phone || '';
+                                    document.getElementById('f-dob').value = u.dob || '';
+                                    document.getElementById('f-gender').value = u.gender || '';
+                                    if (u.avatar) {
+                                        try { document.getElementById('avatar-preview').src = u.avatar; } catch(e){}
+                                    }
+                                }
+                            } catch (e) { console.warn('profile load failed', e); }
+                        } else {
+                            // fill from storage fallback
+                            document.getElementById('f-fullname').value = localStorage.getItem('fullname') || sessionStorage.getItem('fullname') || '';
+                            document.getElementById('f-email').value = localStorage.getItem('email') || sessionStorage.getItem('email') || '';
+                            document.getElementById('f-phone').value = localStorage.getItem('phone') || sessionStorage.getItem('phone') || '';
+                            document.getElementById('f-dob').value = localStorage.getItem('dob') || sessionStorage.getItem('dob') || '';
+                            document.getElementById('f-gender').value = localStorage.getItem('gender') || sessionStorage.getItem('gender') || '';
+                        }
+                        modal.style.display = 'flex';
+                        // file preview handling
+                        const fileInput = document.getElementById('avatar-file');
+                        fileInput.value = '';
+                        fileInput.onchange = function(ev){ const f = ev.target.files && ev.target.files[0]; if (!f) return; const reader = new FileReader(); reader.onload = function(){ document.getElementById('avatar-preview').src = reader.result; document.getElementById('avatar-preview').dataset._dataurl = reader.result; }; reader.readAsDataURL(f); };
+
+                        // cancel button
+                        document.getElementById('profile-cancel').onclick = function(){ modal.style.display='none'; };
+
+                        // submit handler
+                        const form = document.getElementById('profile-form');
+                        form.onsubmit = async function(ev){ ev.preventDefault();
+                                const fullname = document.getElementById('f-fullname').value.trim();
+                                const email = document.getElementById('f-email').value.trim();
+                                const phone = document.getElementById('f-phone').value.trim();
+                                const dob = document.getElementById('f-dob').value || null;
+                                const gender = document.getElementById('f-gender').value || null;
+                                const avatarData = document.getElementById('avatar-preview').dataset._dataurl || null;
+                                // send to server
+                                const token = localStorage.getItem('token') || sessionStorage.getItem('token');
+                                try {
+                                    const res = await fetch('/api/users/me', { method: 'PUT', headers: { 'Content-Type':'application/json', 'Authorization': token ? 'Bearer '+token : '' }, body: JSON.stringify({ fullname, email, phone, dob, gender, avatarData }) });
+                                    const data = await res.json().catch(()=>({}));
+                                    if (res.ok) {
+                                        // update UI and local storage
+                                        if (document.getElementById('info-fullname')) document.getElementById('info-fullname').textContent = fullname || '-';
+                                        if (document.getElementById('info-email')) document.getElementById('info-email').textContent = email || '-';
+                                        if (document.getElementById('info-phone')) document.getElementById('info-phone').textContent = phone || '-';
+                                        if (document.getElementById('info-dob')) document.getElementById('info-dob').textContent = dob || '-';
+                                        if (document.getElementById('info-gender')) document.getElementById('info-gender').textContent = (gender ? (gender==='male' ? 'Nam' : gender==='female' ? 'Nữ' : 'Khác') : '-');
+                                        if (document.getElementById('display-email')) document.getElementById('display-email').textContent = email || '—';
+                                        if (document.getElementById('display-username')) document.getElementById('display-username').textContent = data.user && data.user.username || document.getElementById('display-username').textContent;
+                                        if (avatarData) {
+                                            document.getElementById('avatar-large').src = avatarData;
+                                            const pa = document.getElementById('profile-avatar'); if (pa) pa.src = avatarData;
+                                        }
+                                        // persist some fields in storage
+                                        const remember = confirm('Lưu thay đổi vào trình duyệt? Chọn Cancel để lưu tạm (session).');
+                                        try { if (remember) { localStorage.setItem('fullname', fullname); localStorage.setItem('email', email); localStorage.setItem('phone', phone); localStorage.setItem('dob', dob || ''); localStorage.setItem('gender', gender || ''); } else { sessionStorage.setItem('fullname', fullname); sessionStorage.setItem('email', email); sessionStorage.setItem('phone', phone); sessionStorage.setItem('dob', dob || ''); sessionStorage.setItem('gender', gender || ''); } } catch(e){}
+                                        alert('Lưu thông tin thành công');
+                                        modal.style.display='none';
+                                    } else {
+                                        alert((data && data.message) || 'Lỗi khi lưu thông tin');
+                                    }
+                                } catch (err) {
+                                    console.error('profile save error', err);
+                                    alert('Lỗi kết nối');
+                                }
+                        };
+                });
+
+        // View orders shortcut
+        const btnOrders = document.getElementById('btn-view-orders');
+        if (btnOrders) btnOrders.addEventListener('click', ()=>{ document.querySelector('.tab-btn.active').classList.remove('active'); document.querySelector('.tab-panel.active').classList.remove('active'); document.querySelector('.tab-btn[data-target="#orders-tab"]').classList.add('active'); document.getElementById('orders-tab').classList.add('active'); });
+
+        // Sidebar logout handler already attached in original script; keep protective handler here
+        const logoutBtn = document.getElementById('sidebar-logout');
+        if (logoutBtn) logoutBtn.addEventListener('click', function(e){ e.preventDefault(); try{ localStorage.removeItem('token'); localStorage.removeItem('username'); sessionStorage.removeItem('token'); sessionStorage.removeItem('username'); }catch(ex){} window.location.href='/'; });
+
+    })();
+    </script>
+
+    
+
+    <script src="script.js"></script>
+
+    
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="footer-info">
+        <img src="assets/img/Farm Hub Logo.png" alt="Logo" class="footer-logo">
+        <p><strong>TIÊU ĐỀ 1</strong></p>
+        <p>NỘI DUNG 1</p>
+        <p>NỘI DUNG 2</p>
+        <p>NỘI DUNG 3</p>
+        <p>Email: <a href="#">hoaian241105@gmail.com</a></p>
+        </div>
+
+        <div class="footer-links">
+        <div>
+            <ul>
+            <li><a href=""><b>SẢN PHẨM OCOP</b></a></li>
+            <li><a href=""><b>THỰC PHẨM BỔ DƯỠNG</b></a></li>
+            <li><a href=""><b>NHÀ CỬA ĐỜI SỐNG</b></a></li>
+            <li><a href=""><b>HỦ CÔNG MỸ NGHỆ</b></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+            <li><a href=""><b>THỰC PHẨM VÀ ĐẶC SẢN</b></a></li>
+            <li><a href=""><b>ĐỒ UỐNG</b></a></li>
+            <li><a href=""><b>SỨC KHỎE VÀ LÀM ĐẸP</b></a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <div class="footer-column">
+        <h4>HỖ TRỢ</h4>
+        <ul>
+            <li>Quyền và Nghĩa vụ các bên</li>
+            <li>Quy định đóng gói hàng hóa</li>
+            <li>Đăng ký thành viên</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>HƯỚNG DẪN</h4>
+        <ul>
+            <li>Hướng dẫn bán hàng</li>
+            <li>Hướng dẫn mua hàng</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>ĐỐI TÁC</h4>
+        <ul>
+            <li>Quy chế sàn TMĐT Nông sản Bưu Điện</li>
+            <li>Điều khoản chung</li>
+            <li>Đăng ký Ví điện tử Postpay</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>CHÍNH SÁCH</h4>
+        <ul>
+            <li>Chính sách đổi trả và hoàn tiền</li>
+            <li>Chính sách giải quyết khiếu nại</li>
+            <li>Chính sách bảo hành</li>
+            <li>Quy định hàng hóa cấm</li>
+            <li>Chính sách bảo mật</li>
+        </ul>
+        </div>
+
+        <div class="footer-apps">
+        <h4>Cài đặt ứng dụng tại</h4>
+        <div class="app-buttons">
+            <img src="appstore.png" alt="App Store">
+            <img src="googleplay.png" alt="Google Play">
+        </div>
+        <img src="qrcode.png" alt="QR Code" class="qrcode">
+        </div>
+    </div>
+</footer>
+
+
+ <script>
+    // Giỏ hàng sidebar logic
+    document.addEventListener('DOMContentLoaded', function() {
+    const cartIcon = document.querySelector('.item-cart-header');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const closeCart = document.getElementById('close-cart');
+    const cartOverlay = document.getElementById('cart-overlay');
+    
+    // Tính chiều rộng thanh cuộn
+    function getScrollbarWidth() {
+        return window.innerWidth - document.documentElement.clientWidth;
+    }
+    
+    // Mở giỏ hàng
+    cartIcon.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const scrollbarWidth = getScrollbarWidth();
+        
+        // Thêm class cho body
+        document.body.classList.add('cart-open');
+        
+        // Thêm padding cho body để bù thanh cuộn
+        document.body.style.paddingRight = scrollbarWidth + 'px';
+        
+        // Hiển thị giỏ hàng
+        cartSidebar.classList.add('active');
+        cartOverlay.style.display = 'block';
+    });
+    
+    // Đóng giỏ hàng
+    function closeCartSidebar() {
+        cartSidebar.classList.remove('active');
+        cartOverlay.style.display = 'none';
+        
+        // Xóa class và padding
+        document.body.classList.remove('cart-open');
+        document.body.style.paddingRight = '';
+    }
+    
+    closeCart.addEventListener('click', closeCartSidebar);
+    cartOverlay.addEventListener('click', closeCartSidebar);
+    
+    // Đóng bằng phím ESC
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeCartSidebar();
+        }
+    });
+});
+
+// Dropdown logic
+    // Dropdown logic (safe: checks elements before using them)
+    (function() {
+        const dropdown = document.querySelector('.dropdown-search');
+        if (!dropdown) return; // nothing to do
+
+        const selectedOption = document.getElementById('selected-option');
+        const searchInput = document.getElementById('search-input');
+
+        // toggle menu and prevent the click from bubbling to document which would close it
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        // keep function global because HTML uses onclick="changeOption(...)"
+        window.changeOption = function(option) {
+            if (selectedOption) selectedOption.textContent = option;
+            dropdown.classList.remove('active');
+
+            if (searchInput) {
+                searchInput.placeholder = option === 'Hàng hóa'
+                    ? 'Nhập tên sản phẩm bạn cần tìm'
+                    : 'Nhập cửa hàng bạn cần tìm';
+            }
+        };
+
+        // Hide dropdown if click outside
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    })();
+
+        // Attach handlers to dropdown menu links (unobtrusive)
+        (function() {
+            const dropdown = document.querySelector('.dropdown-search');
+            if (!dropdown) return;
+
+            const links = dropdown.querySelectorAll('.dropdown-menu a[data-option]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const opt = this.getAttribute('data-option');
+                    // call the global function to update UI
+                    if (typeof window.changeOption === 'function') {
+                        window.changeOption(opt);
+                    }
+                    // ensure dropdown is hidden
+                    dropdown.classList.remove('active');
+                });
+            });
+        })();
+
+</script>
+
+
+
+
+
+</body>
+</html>
