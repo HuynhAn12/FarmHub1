@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmHub</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+    <header>
+        <div id="top-header">
+            <div class="container-edit">
+                <div class="wrapper-top-header">
+                    <div class="left-top-header">
+                        <ul>
+                            <li>
+                                <a href="login-for-shop.html">Kênh bán hàng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="right-top-header">
+                        <ul>
+                            <li>
+                                <a href="">Mã giảm giá</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-page">
+            <div class="container-edit">
+                <div class="wrapper-header-page">
+                    <div class="logo-page">
+                        <a href="index.html">
+                            <img src="assets/img/Farm Hub Logo.png" alt="logo">
+                        </a>
+                    </div>
+
+                   <div class="search-page">
+                        <form class="search-form" method="get" action="">
+                            <!-- Dropdown -->
+                            <div class="dropdown-search">
+                            <span id="selected-option">Hàng hóa</span>
+                            <i class="fas fa-caret-down"></i>
+                            <div class="dropdown-menu">
+                                <a href="#" data-option="Hàng hóa">Hàng hóa</a>
+                                <a href="#" data-option="Cửa hàng">Cửa hàng</a>
+                            </div>
+                            </div>
+
+                            <!-- Input -->
+                            <input type="text" id="search-input" name="keyword" placeholder="Nhập tên sản phẩm bạn cần tìm">
+
+                            <!-- Nút tìm kiếm -->
+                            <div class="button-search">
+                            <button type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                            </div>
+                        </form>
+                    </div>
+
+
+
+                    <div class="right-header">
+                        <a href="login.html" class="item-right-header">
+                            <i class="far fa-user">
+                                
+                            </i>
+                            <span>Đăng nhập</span>
+                        </a>
+                        <a href="#" class="item-right-header item-cart-header" id="cart-icon">
+                            <i class="fas fa-cart-plus">
+                                
+                            </i>
+                            <span>Giỏ hàng</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+    <main id="main">
+        <div class="slider">
+            <div class="slider-track">
+            <img src="assets/img/s3_2025102110041754387.png" alt="Ảnh 1">
+            <img src="assets/img/s3_2025102110041754387.png" alt="Ảnh 2">
+            <img src="assets/img/s3_2025102110041754387.png" alt="Ảnh 3">
+            </div>
+        </div>
+        <!-- Categories carousel section -->
+    <section class="categories-section container-edit">
+        <h2 class="section-title">Danh mục</h2>
+        <div class="category-carousel">
+            <button class="cat-prev" aria-label="Previous category">‹</button>
+            <div class="carousel-viewport">
+                <div class="carousel-track">
+                    <!-- 7 category items — replace .cat-media contents with your images -->
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Sản phẩm Ocop</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Thực phẩm và đặc sản</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Thực phẩm bổ dưỡng</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Đồ uống</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Sức khỏe và làm đẹp</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Thủ công mỹ nghệ</div>
+                        </div>
+                    </div>
+                    <div class="category-item">
+                        <div class="cat-card">
+                            <div class="cat-media" data-src=""></div>
+                            <div class="cat-title">Tất cả sản phẩm</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="cat-next" aria-label="Next category">›</button>
+        </div>
+    </section>
+    <!-- OCOP Products section -->
+            <section class="ocp-section container-edit">
+                <h2 class="section-title">Sản phẩm OCOP</h2>
+                <div class="products-grid">
+                    <!-- Example product cards: replace images and text with real data -->
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250717/s3_170_2025071717143434130.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 1">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Nano Curcumin Hoàng Minh Châu HMC0007 - Hộp 2...</h3>
+                            <div class="product-price">700.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/228/20251015/s3_228_2025101510162882814.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 2">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Miến Gia Huy Ngọc Cường - Túi 500g</h3>
+                            <div class="product-price">90.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️☆ <span class="rating-count">(1)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250702/s3_165_2025070209321853411.jpeg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 3">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Xoài Sấy Dẻo Quyết Thanh - Túi 200gr</h3>
+                            <div class="product-price">76.800đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(19)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250718/s3_170_2025071811280367685.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 4">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Tinh Bột Nghệ Turmeric Hoàng Minh Châu</h3>
+                            <div class="product-price">320.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️☆ <span class="rating-count">(4)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/175/20251016/s3_175_2025101611002149412.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 5">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Mắm Tép Chưng Thịt PTK - Gói 200g</h3>
+                            <div class="product-price">91.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/163/20250527/s3_163_2025052710082433301.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 6">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">OCOP - Bánh Sữa Chocolate Ba Vì - Gói 500gr</h3>
+                            <div class="product-price">96.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️☆ <span class="rating-count">(28)</span></div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250919/s3_220_2025091917360584221.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="OCOP 7">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">Bánh Pía Đậu Xanh Ít Đường Có Trứng - Tân Huê Viên</h3>
+                            <div class="product-price">87.000đ</div>
+                            <div class="product-rating">⭐️⭐️⭐️⭐️☆ <span class="rating-count">(1)</span></div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="load-more-wrap">
+                    <button class="load-more-btn">Xem thêm sản phẩm</button>
+                </div>
+            </section>
+
+            <!-- Featured foods & specialties -->
+            <section class="featured-section">
+                <div class="featured-hero container-edit">
+                    <div class="featured-hero-inner">
+                            <h2 class="featured-title">Thực phẩm và đặc sản</h2>
+                        </div>
+                </div>
+
+                <div class="container-edit-featured">
+                    <div class="featured-grid">
+                        <!-- reuse product-card markup for the featured products -->
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/175/20251016/s3_175_2025101610453655456.webp?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 1"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Thịt Xào Mắm Ruốc PTK - Lọ Thủy Tinh 450g</h3><div class="product-price">219.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/175/20251016/s3_175_2025101610480093971.webp?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 2"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Thịt Xào Mắm Ruốc PTK - Gói 500g</h3><div class="product-price">219.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250922/s3_220_2025092214030577580.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 3"></div>
+                            <div class="product-info"><h3 class="product-title">Bánh Pía Đậu Xanh Sầu Riêng 2* Dứa - Tân Huê Viên</h3><div class="product-price">94.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250919/s3_220_2025091916500068858.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 4"></div>
+                            <div class="product-info"><h3 class="product-title">Bánh Pía Mè Đen Sầu Riêng Trứng - Tân Huê Viên</h3><div class="product-price">110.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250919/s3_220_2025091917360584221.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 5"></div>
+                            <div class="product-info"><h3 class="product-title">Bánh Pía Đậu Xanh Ít Đường Có Trứng - Tân Huê Viên</h3><div class="product-price">87.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(1)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250919/s3_220_2025091916253020587.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 6"></div>
+                            <div class="product-info"><h3 class="product-title">Bánh Pía Chay Mè Đen Sầu Riêng - Tân Huê Viên</h3><div class="product-price">90.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/175/20251016/s3_175_2025101609443677985.webp?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 7"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Mắm Tép Chưng Thịt PTK - Gói 500g</h3><div class="product-price">219.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/220/20250919/s3_220_2025091917203346756.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">Bánh Pía Bách Vị 6 Mùi - Tân Huê Viên - Hộp 900g</h3><div class="product-price">195.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+                    </div>
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn">Xem thêm sản phẩm</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="featured-section">
+                <div class="featured-hero container-edit">
+                    <div class="featured-hero-inner">
+                            <h2 class="featured-title">Đồ uống</h2>
+                        </div>
+                </div>
+
+                <div class="container-edit-featured">
+                    <div class="featured-grid">
+                        <!-- reuse product-card markup for the featured products -->
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/176/20250808/s3_176_2025080815101159258.png?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 1"></div>
+                            <div class="product-info"><h3 class="product-title">COMBO 2 Bịch Coffee Bột S1 Chất Lượng Cao Nguyên Chất (100% Robusta) - Cà Phê 15 - Bịch 500gr</h3><div class="product-price">320.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250822/s3_165_2025082216084353473.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 2"></div>
+                            <div class="product-info"><h3 class="product-title">CÀ PHÊ SPECIALTY HONEY PROCESS PHÚC SINH - Gói 227gr</h3><div class="product-price">219.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250910/s3_165_2025091009470769710.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 3"></div>
+                            <div class="product-info"><h3 class="product-title">Trà Cascara Đông - Phúc Sinh - Hộp 100gr</h3><div class="product-price">94.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250822/s3_165_2025082216185972479.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 4"></div>
+                            <div class="product-info"><h3 class="product-title">Cà Phê Rang Xay K Blue Sơn La - Phúc Sinh - Hộp 454gr</h3><div class="product-price">110.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250822/s3_165_2025082216360599703.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 5"></div>
+                            <div class="product-info"><h3 class="product-title">Trà Cascara BLUE SONLA Hộp Thiếc LỚN 25 Phúc Sinh - Hộp 112.5gr</h3><div class="product-price">87.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(1)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/176/20250829/s3_176_2025082908350521988.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 6"></div>
+                            <div class="product-info"><h3 class="product-title">Cà Phê Rang Xay - A Ma Thuột - Gói 500gr</h3><div class="product-price">90.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="assets/img/s3_2025102110041754387.png" alt="Thực phẩm 7"></div>
+                            <div class="product-info"><h3 class="product-title">Cà Phê Rang Xay K Happy Phúc Sinh</h3><div class="product-price">219.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/165/20250822/s3_165_2025082215540150459.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">Hộp Bốn Mùa Phúc Sinh - Bộ 547gr(vàng)</h3><div class="product-price">89.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/192/20250813/s3_192_2025081315032769334.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">Đá Me Hạt Mềm Hưng Thịnh</h3><div class="product-price">89.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/192/20250813/s3_192_2025081314514354792.jpg?x-oss-process=image/resize,m_pad,w_240,h_240" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">Tắc Xí Muội Hưng Thịnh</h3><div class="product-price">50.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+                    </div>
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn">Xem thêm sản phẩm</button>
+                    </div>
+                </div>
+            </section>
+
+             <section class="featured-section">
+                <div class="featured-hero container-edit">
+                    <div class="featured-hero-inner">
+                            <h2 class="featured-title">Sức khỏe và làm đẹp</h2>
+                        </div>
+                </div>
+
+                <div class="container-edit-featured">
+                    <div class="featured-grid">
+                        <!-- reuse product-card markup for the featured products -->
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250717/s3_170_2025071717112924045.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 1"></div>
+                            <div class="product-info"><h3 class="product-title">Nano Curcumin Hoàng Minh Châu HMC0006 - Hộp 60 Viên</h3><div class="product-price">390.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250716/s3_170_2025071617062649494.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 2"></div>
+                            <div class="product-info"><h3 class="product-title">Tinh Bột Nghệ Hoàng Minh Châu HMC0001 - Lọ 100gr</h3><div class="product-price">100.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/162/20250507/s3_162_2025050709493625082.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 3"></div>
+                            <div class="product-info"><h3 class="product-title">Cao Tinh Chất Đông Trùng Cốt Khí - Hộp 6 Hũ 100g</h3><div class="product-price">1.449.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/162/20250523/s3_162_2025052312031794370.JPG?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 4"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Đông trùng hạ thảo Tam Đảo Ký chủ nhộng trường thọ V.I.P 15 con x 2 Lọ</h3><div class="product-price">1.278.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/162/20250523/s3_162_2025052313343454173.JPG?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 5"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Đông Trùng Hạ Thảo Tam Đảo Sấy Thăng Hoa - Hộp Luxury 10g x 2 Hộp</h3><div class="product-price">858.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(1)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250718/s3_170_2025071811303423387.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 6"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Tinh Bột Nghệ Turmeric Hoàng Minh Châu HMC0003 - Lon 400gr</h3><div class="product-price">320.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250717/s3_170_2025071717245276925.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 7"></div>
+                            <div class="product-info"><h3 class="product-title">Nano Curcumin Gel Hoàng Minh Châu HMC0009 - Hộp 20 Gói</h3><div class="product-price">380.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/162/20250523/s3_162_2025052313330689095.JPG?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Đông Trùng Hạ Thảo Tam Đảo Sấy Thăng Hoa - Hũ 20g</h3><div class="product-price">350.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/170/20250718/s3_170_2025071811340077739.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">Tinh Bột Nghệ Hoàng Minh Châu HMC0002 - Túi zip 300gr</h3><div class="product-price">250.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+
+                        <article class="product-card">
+                            <div class="product-image"><img src="https://gateway.vnpost.vn/prod/minio/nsbd/nongsan/home/store/goods/162/20250523/s3_162_2025052313370698065.jpg?x-oss-process=image/resize,m_pad,w_480,h_480" alt="Thực phẩm 8"></div>
+                            <div class="product-info"><h3 class="product-title">OCOP - Đông Trùng Hạ Thảo Tam Đảo Sấy Thăng Hoa - Hộp Luxury 20g x 2 Hộp</h3><div class="product-price">540.000đ</div><div class="product-rating">⭐️⭐️⭐️⭐️⭐️ <span class="rating-count">(0)</span></div></div>
+                        </article>
+                    </div>
+                    <div class="load-more-wrap">
+                        <button class="load-more-btn">Xem thêm sản phẩm</button>
+                    </div>
+                </div>
+            </section>
+
+    </main>
+
+    
+
+        <script src="script.js"></script>
+        <script>
+        // Điều hướng giỏ hàng: nếu chưa đăng nhập thì chuyển sang login.html
+        document.addEventListener('DOMContentLoaded', function() {
+            var cartIcon = document.getElementById('cart-icon');
+            if (cartIcon) {
+                cartIcon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    var token = localStorage.getItem('token') || sessionStorage.getItem('token');
+                    if (!token) {
+                        window.location.href = '/login.html';
+                        return;
+                    }
+                    // Nếu đã đăng nhập, có thể mở giỏ hàng (nếu có sidebar), hoặc chuyển sang trang giỏ hàng nếu có
+                    // window.location.href = '/cart.html';
+                });
+            }
+        });
+        </script>
+
+    
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="footer-info">
+        <img src="assets/img/Farm Hub Logo.png" alt="Logo" class="footer-logo">
+        <p><strong>TIÊU ĐỀ 1</strong></p>
+        <p>NỘI DUNG 1</p>
+        <p>NỘI DUNG 2</p>
+        <p>NỘI DUNG 3</p>
+        <p>Email: <a href="#">hoaian241105@gmail.com</a></p>
+        </div>
+
+        <div class="footer-links">
+        <div>
+            <ul>
+            <li><a href=""><b>SẢN PHẨM OCOP</b></a></li>
+            <li><a href=""><b>THỰC PHẨM BỔ DƯỠNG</b></a></li>
+            <li><a href=""><b>NHÀ CỬA ĐỜI SỐNG</b></a></li>
+            <li><a href=""><b>HỦ CÔNG MỸ NGHỆ</b></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+            <li><a href=""><b>THỰC PHẨM VÀ ĐẶC SẢN</b></a></li>
+            <li><a href=""><b>ĐỒ UỐNG</b></a></li>
+            <li><a href=""><b>SỨC KHỎE VÀ LÀM ĐẸP</b></a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <div class="footer-column">
+        <h4>HỖ TRỢ</h4>
+        <ul>
+            <li>Quyền và Nghĩa vụ các bên</li>
+            <li>Quy định đóng gói hàng hóa</li>
+            <li>Đăng ký thành viên</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>HƯỚNG DẪN</h4>
+        <ul>
+            <li>Hướng dẫn bán hàng</li>
+            <li>Hướng dẫn mua hàng</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>ĐỐI TÁC</h4>
+        <ul>
+            <li>Quy chế sàn TMĐT Nông sản Bưu Điện</li>
+            <li>Điều khoản chung</li>
+            <li>Đăng ký Ví điện tử Postpay</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>CHÍNH SÁCH</h4>
+        <ul>
+            <li>Chính sách đổi trả và hoàn tiền</li>
+            <li>Chính sách giải quyết khiếu nại</li>
+            <li>Chính sách bảo hành</li>
+            <li>Quy định hàng hóa cấm</li>
+            <li>Chính sách bảo mật</li>
+        </ul>
+        </div>
+
+        <div class="footer-apps">
+        <h4>Cài đặt ứng dụng tại</h4>
+        <div class="app-buttons">
+            <img src="appstore.png" alt="App Store">
+            <img src="googleplay.png" alt="Google Play">
+        </div>
+        <img src="qrcode.png" alt="QR Code" class="qrcode">
+        </div>
+    </div>
+</footer>
+
+
+ <script>
+// Dropdown logic
+    // Dropdown logic (safe: checks elements before using them)
+    (function() {
+        const dropdown = document.querySelector('.dropdown-search');
+        if (!dropdown) return; // nothing to do
+
+        const selectedOption = document.getElementById('selected-option');
+        const searchInput = document.getElementById('search-input');
+
+        // toggle menu and prevent the click from bubbling to document which would close it
+        dropdown.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdown.classList.toggle('active');
+        });
+
+        // keep function global because HTML uses onclick="changeOption(...)"
+        window.changeOption = function(option) {
+            if (selectedOption) selectedOption.textContent = option;
+            dropdown.classList.remove('active');
+
+            if (searchInput) {
+                searchInput.placeholder = option === 'Hàng hóa'
+                    ? 'Nhập tên sản phẩm bạn cần tìm'
+                    : 'Nhập cửa hàng bạn cần tìm';
+            }
+        };
+
+        // Hide dropdown if click outside
+        document.addEventListener('click', (e) => {
+            if (!dropdown.contains(e.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    })();
+
+        // Attach handlers to dropdown menu links (unobtrusive)
+        (function() {
+            const dropdown = document.querySelector('.dropdown-search');
+            if (!dropdown) return;
+
+            const links = dropdown.querySelectorAll('.dropdown-menu a[data-option]');
+            links.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const opt = this.getAttribute('data-option');
+                    // call the global function to update UI
+                    if (typeof window.changeOption === 'function') {
+                        window.changeOption(opt);
+                    }
+                    // ensure dropdown is hidden
+                    dropdown.classList.remove('active');
+                });
+            });
+        })();
+
+
+                // Hiện nút khi cuộn xuống
+        window.addEventListener("scroll", function() {
+        const btn = document.getElementById("btnScrollTop");
+        if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+        });
+
+        // Cuộn mượt lên đầu trang
+        function scrollToTop() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+}
+
+</script>
+
+
+
+<!-- Nút quay về đầu trang -->
+<button id="btnScrollTop" onclick="scrollToTop()">
+  <i class="arrow-up"></i>
+</button>
+
+<script>
+    // Make product cards clickable: navigate to products.html?name=<title>
+    (function(){
+        function cardClickHandler(e){
+            const forbid = e.target.closest && e.target.closest('a, button, input, select, textarea');
+            if (forbid) return;
+            const card = this;
+            const titleEl = card.querySelector('.product-title');
+            if (!titleEl) return;
+            const title = titleEl.textContent.trim();
+            if (!title) return;
+            const url = '/products.html?name=' + encodeURIComponent(title);
+            window.location.href = url;
+        }
+
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', cardClickHandler.bind(card));
+            });
+        });
+    })();
+</script>
+
+</body>
+</html>

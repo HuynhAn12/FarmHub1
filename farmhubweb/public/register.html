@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Kí</title>
+    <link rel="stylesheet" href="./assets/css/style2.css">
+</head>
+<body>
+
+    <header>
+        <div id="top-header">
+            <div class="container-edit">
+                <div class="wrapper-top-header">
+                    <div class="left-top-header">
+                        <ul>
+                            <li>
+                                <a href="login-for-shop.html">Kênh bán hàng</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="right-top-header">
+                        <ul>
+                            <li>
+                                <a href="">Mã giảm giá</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-page">
+            <div class="container-edit">
+                <div class="wrapper-header-page">
+                    <div class="logo-page">
+                        <a href="index.html">
+                            <img src="assets/img/Farm Hub Logo.png" alt="logo">
+                        </a>
+                    </div>
+
+    </header>
+
+
+
+    <div id="main-content">
+    <div class="register-container">
+            <div class="register-box">
+                <h2>Đăng ký</h2>
+                <form id="register-form">
+                <div class="form-group">
+                    <input type="text" id="reg-username" name="username" placeholder="Vui lòng nhập tên đăng nhập" required>
+                </div>
+                
+                <div class="form-group">
+                    <input type="tel" id="reg-phone" name="phone" placeholder="Vui lòng nhập số điện thoại" required>
+                </div>
+
+               <div class="form-group captcha-group">
+                    <div class="captcha-row">
+                        <canvas id="captcha-canvas" width="140" height="44" aria-label="captcha image"></canvas>
+                        <button type="button" id="refresh-captcha" class="captcha-refresh" title="Làm mới mã">⟳</button>
+                    </div>
+                    <input type="text" id="captcha-input" name="captcha" placeholder="Nhập mã captcha" autocomplete="off" required>
+                    <div class="captcha-status" id="captcha-status" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="reg-password" name="password" placeholder="Mật khẩu" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="password" id="reg-password-confirm" name="passwordConfirm" placeholder="Xác nhận mật khẩu" required>
+                </div>
+
+                <div id="register-msg" class="form-message" aria-live="polite"></div>
+
+                <p class="agreement">
+                    Đăng ký có nghĩa là đồng ý với 
+                    <a href="#">"Thỏa thuận đăng ký người dùng"</a>
+                </p>
+
+                <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+    
+    <footer class="footer">
+    <div class="footer-top">
+        <div class="footer-info">
+        <img src="assets/img/Farm Hub Logo.png" alt="Logo" class="footer-logo">
+        <p><strong>TIÊU ĐỀ 1</strong></p>
+        <p>NỘI DUNG 1</p>
+        <p>NỘI DUNG 2</p>
+        <p>NỘI DUNG 3</p>
+        <p>Email: <a href="#">hoaian241105@gmail.com</a></p>
+        </div>
+
+        <div class="footer-links">
+        <div>
+            <ul>
+            
+            <li><a href=""><b>SẢN PHẨM OCOP</b></a></li>
+            <li><a href=""><b>THỰC PHẨM BỔ DƯỠNG</b></a></li>
+            <li><a href=""><b>NHÀ CỬA ĐỜI SỐNG</b></a></li>
+            <li><a href=""><b>HỦ CÔNG MỸ NGHỆ</b></a></li>
+            </ul>
+        </div>
+        <div>
+            <ul>
+            <li><a href=""><b>THỰC PHẨM VÀ ĐẶC SẢN</b></a></li>
+            <li><a href=""><b>ĐỒ UỐNG</b></a></li>
+            <li><a href=""><b>SỨC KHỎE VÀ LÀM ĐẸP</b></a></li>
+            </ul>
+        </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="footer-bottom">
+        <div class="footer-column">
+        <h4>HỖ TRỢ</h4>
+        <ul>
+            <li>Quyền và Nghĩa vụ các bên</li>
+            <li>Quy định đóng gói hàng hóa</li>
+            <li>Đăng ký thành viên</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>HƯỚNG DẪN</h4>
+        <ul>
+            <li>Hướng dẫn bán hàng</li>
+            <li>Hướng dẫn mua hàng</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>ĐỐI TÁC</h4>
+        <ul>
+            <li>Quy chế sàn TMĐT Nông sản Bưu Điện</li>
+            <li>Điều khoản chung</li>
+            <li>Đăng ký Ví điện tử Postpay</li>
+        </ul>
+        </div>
+
+        <div class="footer-column">
+        <h4>CHÍNH SÁCH</h4>
+        <ul>
+            <li>Chính sách đổi trả và hoàn tiền</li>
+            <li>Chính sách giải quyết khiếu nại</li>
+            <li>Chính sách bảo hành</li>
+            <li>Quy định hàng hóa cấm</li>
+            <li>Chính sách bảo mật</li>
+        </ul>
+        </div>
+
+        <div class="footer-apps">
+        <h4>Cài đặt ứng dụng tại</h4>
+        <div class="app-buttons">
+            <img src="appstore.png" alt="App Store">
+            <img src="googleplay.png" alt="Google Play">
+        </div>
+        <img src="qrcode.png" alt="QR Code" class="qrcode">
+        </div>
+    </div>
+</footer>
+
+        
+</body>
+</html>
